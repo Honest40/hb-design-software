@@ -1,0 +1,1650 @@
+
+<head>
+
+<!-- META -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HB Graphics AI Studio</title>
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- FABRIC JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+
+<style>
+
+/* =========================================
+ROOT
+========================================= */
+
+:root{
+--cyan:#00e5ff;
+--purple:#7b00ff;
+--pink:#ff00c8;
+--dark:#050816;
+--glass:rgba(255,255,255,.06);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#050816;
+overflow:hidden;
+color:white;
+}
+
+/* =========================================
+MAIN LAYOUT
+========================================= */
+
+.editor{
+display:grid;
+grid-template-columns:90px 260px 1fr 320px;
+height:100vh;
+}
+
+/* =========================================
+LEFT TOOLBAR
+========================================= */
+
+.toolbar{
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(20px);
+border-right:1px solid rgba(255,255,255,.08);
+
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:20px 10px;
+gap:15px;
+}
+
+.tool-btn{
+width:60px;
+height:60px;
+
+border:none;
+border-radius:20px;
+
+background:rgba(255,255,255,.06);
+
+color:white;
+font-size:22px;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.tool-btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px var(--cyan);
+}
+
+/* =========================================
+LEFT PANEL
+========================================= */
+
+.left-panel{
+background:rgba(255,255,255,.03);
+border-right:1px solid rgba(255,255,255,.06);
+
+padding:20px;
+overflow:auto;
+}
+
+/* =========================================
+CANVAS AREA
+========================================= */
+
+.canvas-area{
+position:relative;
+overflow:auto;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(45deg,#0a1024,#050816);
+}
+
+/* GRID */
+
+.canvas-area::before{
+content:'';
+position:absolute;
+inset:0;
+
+background-image:
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+
+background-size:40px 40px;
+
+pointer-events:none;
+}
+
+/* =========================================
+CANVAS
+========================================= */
+
+canvas{
+border:1px solid rgba(255,255,255,.08);
+box-shadow:
+0 0 50px rgba(0,0,0,.5),
+0 0 40px rgba(0,229,255,.08);
+}
+
+/* =========================================
+RIGHT PANEL
+========================================= */
+
+.right-panel{
+background:rgba(255,255,255,.03);
+border-left:1px solid rgba(255,255,255,.06);
+
+padding:20px;
+overflow:auto;
+}
+
+/* =========================================
+PANELS
+========================================= */
+
+.panel-title{
+font-family:'Orbitron';
+margin-bottom:20px;
+letter-spacing:2px;
+}
+
+.control-group{
+margin-bottom:20px;
+}
+
+.control-group label{
+display:block;
+margin-bottom:10px;
+font-size:14px;
+}
+
+.control-group input,
+.control-group select{
+width:100%;
+padding:12px;
+
+background:rgba(255,255,255,.06);
+
+border:none;
+outline:none;
+
+border-radius:12px;
+
+color:white;
+}
+
+/* =========================================
+TOP BAR
+========================================= */
+
+.topbar{
+position:absolute;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+
+padding:15px 25px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(20px);
+
+display:flex;
+gap:15px;
+
+z-index:999;
+}
+
+.top-btn{
+padding:12px 18px;
+
+border:none;
+border-radius:12px;
+
+background:
+linear-gradient(
+45deg,
+var(--cyan),
+var(--purple)
+);
+
+color:white;
+cursor:pointer;
+}
+
+/* =========================================
+LAYERS
+========================================= */
+
+.layer{
+padding:12px;
+border-radius:12px;
+
+background:rgba(255,255,255,.05);
+
+margin-bottom:10px;
+
+cursor:pointer;
+}
+
+/* =========================================
+RESPONSIVE
+========================================= */
+
+@media(max-width:1100px){
+
+.editor{
+grid-template-columns:80px 1fr;
+}
+
+.left-panel,
+.right-panel{
+display:none;
+}
+
+}
+
+@media(max-width:768px){
+
+.toolbar{
+flex-direction:row;
+overflow-x:auto;
+width:100%;
+height:80px;
+position:fixed;
+bottom:0;
+left:0;
+z-index:999;
+}
+
+.tool-btn{
+flex-shrink:0;
+}
+
+.editor{
+grid-template-columns:1fr;
+}
+
+.right-panel{
+display:none;
+}
+
+.canvas-area{
+padding-bottom:100px;
+}
+
+}
+.toolbar::-webkit-scrollbar{
+display:none;
+}
+
+.layer button{
+margin-left:5px;
+background:#111;
+color:white;
+border:none;
+padding:3px 6px;
+border-radius:5px;
+cursor:pointer;
+}
+.layer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+cursor:pointer;
+}
+
+.layer button{
+background:#111;
+border:none;
+color:white;
+padding:3px 6px;
+border-radius:5px;
+margin-left:4px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+    <input id="username" placeholder="Username" style="padding:8px;border-radius:8px;border:none;">
+<button class="top-btn" onclick="login()">Login</button>
+<button class="top-btn" onclick="logout()">Logout</button>
+
+<button class="top-btn" onclick="exportPNG()">
+Export PNG
+</button>
+
+<button class="top-btn" onclick="exportJPG()">
+Export JPG
+</button>
+
+<button class="top-btn" onclick="saveProject()">
+Save
+</button>
+
+<button class="top-btn" onclick="clearCanvas()">
+Clear
+</button>
+<button class="top-btn" onclick="newPage()">New Page</button>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="editor">
+
+<!-- TOOLBAR -->
+
+<div class="toolbar">
+    <button class="tool-btn" onclick="setMode('select')"><i class="fa fa-mouse-pointer"></i></button>
+<button class="tool-btn" onclick="setMode('pen')"><i class="fa fa-pen-nib"></i></button>
+<button class="tool-btn" onclick="exitPen()">
+    
+<i class="fa fa-xmark"></i>
+</button>
+<button class="tool-btn" onclick="enableBezierPen()">
+<i class="fa fa-bezier-curve"></i>
+</button>
+<button class="tool-btn" onclick="setMode('shape')"><i class="fa fa-shapes"></i></button>
+
+<button class="tool-btn" onclick="addText()">
+<i class="fa-solid fa-font"></i>
+</button>
+
+<button class="tool-btn" onclick="addRectangle()">
+<i class="fa-regular fa-square"></i>
+</button>
+
+<button class="tool-btn" onclick="addCircle()">
+<i class="fa-regular fa-circle"></i>
+</button>
+
+<button class="tool-btn" onclick="triggerUpload()">
+<i class="fa-solid fa-image"></i>
+</button>
+
+<button class="tool-btn" onclick="enableDraw()">
+<i class="fa-solid fa-pen"></i>
+</button>
+
+<button class="tool-btn" onclick="deleteSelected()">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</div>
+
+<!-- LEFT PANEL -->
+
+<div class="left-panel">
+
+<h2 class="panel-title">
+HB GRAPHICS
+</h2>
+<!-- ========== FONT SELECTOR ========== -->
+<div class="control-group">
+<label>Font Family</label>
+<select id="fontFamily">
+<option value="Poppins">Poppins</option>
+<option value="Orbitron">Orbitron</option>
+<option value="Arial">Arial</option>
+<option value="Courier New">Courier New</option>
+<option value="Georgia">Georgia</option>
+<option value="Impact">Impact</option>
+</select>
+</div>
+
+<!-- ========== OPACITY ========== -->
+<div class="control-group">
+<label>Opacity</label>
+<input type="range" min="0" max="1" step="0.1" value="1" id="opacity">
+</div>
+
+<!-- ========== ROTATION ========== -->
+<div class="control-group">
+<label>Rotation</label>
+<input type="range" min="0" max="360" value="0" id="rotate">
+</div>
+
+<!-- ========== LAYER TOOLS ========== -->
+<h2 class="panel-title">LAYER CONTROL</h2>
+
+<button class="top-btn" onclick="toggleLayer()">Hide/Show</button>
+<button class="top-btn" onclick="lockLayer()">Lock/Unlock</button>
+<button class="top-btn" onclick="bringFront()">Bring Front</button>
+<button class="top-btn" onclick="sendBack()">Send Back</button>
+<button class="top-btn" onclick="duplicateLayer()">Duplicate</button>
+
+<!-- ========== PEN TOOL ========== -->
+<h2 class="panel-title">DRAWING</h2>
+
+<button class="top-btn" onclick="enablePen()">Pen Tool</button>
+<button class="top-btn" onclick="disablePen()">Stop Drawing</button>
+
+<p>
+AI Design Studio Prototype
+</p>
+
+<br>
+
+<h3>
+Quick Templates
+</h3>
+
+<br>
+
+<button class="top-btn" onclick="posterTemplate()">
+Poster
+</button>
+
+<br><br>
+
+<button class="top-btn" onclick="businessCardTemplate()">
+Business Card
+</button>
+<button class="top-btn" onclick="alignLeft()">Left</button>
+<button class="top-btn" onclick="alignCenter()">Center</button>
+<button class="top-btn" onclick="alignRight()">Right</button>
+
+</div>
+
+<!-- CANVAS -->
+
+<div class="canvas-area">
+
+<canvas id="canvas" width="1400" height="800"></canvas>
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+<div class="right-panel">
+
+<h2 class="panel-title">
+PROPERTIES
+</h2>
+<h3 class="panel-title">My Projects</h3>
+<div id="projectList"></div>
+
+<div class="control-group">
+
+<label>Text</label>
+<h2 class="panel-title">ARTBOARD</h2>
+
+<div class="control-group">
+<label>Width</label>
+<input type="number" id="boardWidth" value="1400">
+</div>
+
+<div class="control-group">
+<label>Height</label>
+<input type="number" id="boardHeight" value="800">
+</div>
+
+<div class="control-group">
+<label>Units</label>
+<select id="unitSelect">
+<option value="px">px</option>
+<option value="mm">mm</option>
+<option value="cm">cm</option>
+</select>
+</div>
+
+<button class="top-btn" onclick="applyArtboardSize()">Apply Size</button>
+
+<p id="boardInfo" style="margin-top:10px;font-size:12px;color:#aaa;"></p>
+
+<input type="text" id="textInput">
+
+</div>
+
+<div class="control-group">
+
+<label>Font Size</label>
+
+<input type="range" min="10" max="150" value="40" id="fontSize">
+
+</div>
+
+<div class="control-group">
+
+<label>Color</label>
+
+<input type="color" id="colorPicker">
+
+</div>
+
+<h2 class="panel-title">
+LAYERS
+</h2>
+
+<div id="layers"></div>
+
+</div>
+
+</div>
+
+<!-- HIDDEN UPLOAD -->
+
+<input type="file" id="upload" hidden>
+
+<script>
+let pages = [];
+let currentPage = 0;
+function newPage(){
+const json = JSON.stringify(canvas);
+pages[currentPage] = json;
+
+canvas.clear();
+canvas.backgroundColor = "#0f172a";
+
+currentPage = pages.length;
+pages.push(null);
+
+updateLayers();
+}
+
+function switchPage(index){
+const json = pages[index];
+if(json){
+canvas.loadFromJSON(json,()=>{
+canvas.renderAll();
+updateLayers();
+});
+}
+currentPage = index;
+}
+/* =========================================
+FABRIC
+========================================= */
+
+const canvas = new fabric.Canvas('canvas',{
+
+backgroundColor:'#0f172a',
+preserveObjectStacking:true
+
+});
+
+/* =========================================
+ADD TEXT
+========================================= */
+
+function addText(){
+
+const text = new fabric.IText('HB GRAPHICS',{
+
+left:200,
+top:200,
+
+fill:'#ffffff',
+
+fontFamily:'Orbitron',
+
+fontSize:40
+
+});
+
+canvas.add(text);
+
+updateLayers();
+
+}
+
+/* =========================================
+RECTANGLE
+========================================= */
+
+function addRectangle(){
+
+const rect = new fabric.Rect({
+
+left:250,
+top:250,
+
+fill:'#00e5ff',
+
+width:200,
+height:120,
+
+rx:20,
+ry:20
+
+});
+
+canvas.add(rect);
+
+updateLayers();
+
+}
+
+/* =========================================
+CIRCLE
+========================================= */
+
+function addCircle(){
+
+const circle = new fabric.Circle({
+
+radius:70,
+
+fill:'#ff00c8',
+
+left:300,
+top:300
+
+});
+
+canvas.add(circle);
+
+updateLayers();
+
+}
+
+/* =========================================
+UPLOAD IMAGE
+========================================= */
+
+function triggerUpload(){
+
+document.getElementById('upload').click();
+
+}
+
+document.getElementById('upload')
+.addEventListener('change',function(e){
+
+const reader = new FileReader();
+
+reader.onload=function(event){
+
+fabric.Image.fromURL(event.target.result,function(img){
+
+img.set({
+
+left:150,
+top:150,
+
+scaleX:.5,
+scaleY:.5
+
+});
+
+canvas.add(img);
+
+updateLayers();
+
+});
+
+};
+
+reader.readAsDataURL(e.target.files[0]);
+
+});
+
+/* =========================================
+DRAW MODE
+========================================= */
+
+function enableDraw(){
+
+canvas.isDrawingMode=!canvas.isDrawingMode;
+
+canvas.freeDrawingBrush.color='#00e5ff';
+
+canvas.freeDrawingBrush.width=3;
+
+}
+
+/* =========================================
+DELETE
+========================================= */
+
+function deleteSelected(){
+
+const active = canvas.getActiveObject();
+
+if(active){
+
+canvas.remove(active);
+
+updateLayers();
+
+}
+
+}
+
+/* =========================================
+EXPORT
+========================================= */
+
+function exportPNG(){
+
+const link=document.createElement('a');
+
+link.href=canvas.toDataURL({
+format:'png'
+});
+
+link.download='hb-graphics-design.png';
+
+link.click();
+
+}
+
+function exportJPG(){
+
+const link=document.createElement('a');
+
+link.href=canvas.toDataURL({
+format:'jpeg'
+});
+
+link.download='hb-graphics-design.jpg';
+
+link.click();
+
+}
+
+/* =========================================
+SAVE PROJECT
+========================================= */
+
+function saveProject(){
+
+if(!currentUser){
+alert("Please login first");
+return;
+}
+
+const data = canvas.toJSON();
+
+let all = JSON.parse(localStorage.getItem("hb_cloud") || "{}");
+
+if(!all[currentUser]) all[currentUser] = [];
+
+all[currentUser].push({
+id: Date.now(),
+data:data
+});
+
+localStorage.setItem("hb_cloud", JSON.stringify(all));
+
+alert("Saved to cloud ✔");
+
+loadUserProjects();
+}
+/* =========================================
+CLEAR
+========================================= */
+
+function clearCanvas(){
+
+canvas.clear();
+
+canvas.backgroundColor='#0f172a';
+
+}
+
+/* =========================================
+LAYERS
+========================================= */
+
+function updateLayers(){
+
+const layers=document.getElementById("layers");
+layers.innerHTML="";
+
+canvas.getObjects().forEach((obj,index)=>{
+
+let div=document.createElement("div");
+div.className="layer";
+div.draggable=true;
+
+div.innerHTML=`
+<b>Layer ${index+1}</b>
+<div style="float:right">
+<button onclick="toggleObj(${index})">👁</button>
+<button onclick="lockObj(${index})">🔒</button>
+</div>
+`;
+
+div.onclick=()=>{
+canvas.setActiveObject(obj);
+canvas.renderAll();
+};
+
+div.ondragstart=(e)=>{
+e.dataTransfer.setData("index",index);
+};
+
+div.ondrop=(e)=>{
+let from = e.dataTransfer.getData("index");
+let to = index;
+
+let objs = canvas.getObjects();
+objs.splice(to,0,objs.splice(from,1)[0]);
+
+canvas.renderAll();
+updateLayers();
+};
+
+div.ondragover=(e)=>e.preventDefault();
+
+layers.appendChild(div);
+
+});
+
+}
+/* =========================================
+TEXT CONTROLS
+========================================= */
+
+document.getElementById('fontSize')
+.addEventListener('input',function(){
+
+const active=canvas.getActiveObject();
+
+if(active && active.type==='i-text'){
+
+active.set({
+fontSize:this.value
+});
+
+canvas.renderAll();
+
+}
+
+});
+
+document.getElementById('colorPicker')
+.addEventListener('input',function(){
+
+const active=canvas.getActiveObject();
+
+if(active){
+
+active.set({
+fill:this.value
+});
+
+canvas.renderAll();
+
+}
+
+});
+
+/* =========================================
+TEXT INPUT
+========================================= */
+
+document.getElementById('textInput')
+.addEventListener('input',function(){
+
+const active=canvas.getActiveObject();
+
+if(active && active.type==='i-text'){
+
+active.text=this.value;
+
+canvas.renderAll();
+
+}
+
+});
+
+/* =========================================
+POSTER TEMPLATE
+========================================= */
+
+function posterTemplate(){
+
+canvas.clear();
+
+canvas.backgroundColor='#111827';
+
+const bg = new fabric.Rect({
+
+width:1400,
+height:800,
+
+fill:'#111827',
+
+selectable:false
+
+});
+
+const title = new fabric.IText('FUTURE DESIGN',{
+
+left:350,
+top:150,
+
+fontSize:90,
+
+fill:'#00e5ff',
+
+fontFamily:'Orbitron'
+
+});
+
+const sub = new fabric.IText('HB GRAPHICS AI STUDIO',{
+
+left:420,
+top:280,
+
+fontSize:35,
+
+fill:'#ffffff'
+
+});
+
+canvas.add(bg,title,sub);
+
+}
+
+/* =========================================
+BUSINESS CARD
+========================================= */
+
+function businessCardTemplate(){
+
+canvas.clear();
+
+canvas.backgroundColor='#0f172a';
+
+const card = new fabric.Rect({
+
+left:350,
+top:180,
+
+width:700,
+height:400,
+
+rx:30,
+ry:30,
+
+fill:'#111827'
+
+});
+
+const name = new fabric.IText('HB GRAPHICS',{
+
+left:450,
+top:260,
+
+fontSize:50,
+
+fill:'#00e5ff',
+
+fontFamily:'Orbitron'
+
+});
+
+const contact = new fabric.IText(
+'+260 776 942 402',{
+
+left:500,
+top:360,
+
+fontSize:28,
+
+fill:'#ffffff'
+
+});
+
+canvas.add(card,name,contact);
+
+}
+
+document.getElementById('fontFamily').addEventListener('change', function () {
+const obj = canvas.getActiveObject();
+if (obj && obj.type === 'i-text') {
+obj.set({ fontFamily: this.value });
+canvas.renderAll();
+}
+});
+
+document.getElementById('opacity').addEventListener('input', function () {
+const obj = canvas.getActiveObject();
+if (obj) {
+obj.set({ opacity: this.value });
+canvas.renderAll();
+}
+});
+
+document.getElementById('rotate').addEventListener('input', function () {
+const obj = canvas.getActiveObject();
+if (obj) {
+obj.set({ angle: this.value });
+canvas.renderAll();
+}
+});
+function toggleLayer() {
+const obj = canvas.getActiveObject();
+if (obj) {
+obj.visible = !obj.visible;
+canvas.renderAll();
+}
+}
+function lockLayer() {
+const obj = canvas.getActiveObject();
+if (obj) {
+obj.selectable = !obj.selectable;
+obj.evented = obj.selectable;
+canvas.renderAll();
+}
+}
+function duplicateLayer(){
+const obj = canvas.getActiveObject();
+
+if(obj){
+obj.clone(function(clone){
+clone.set({
+left: obj.left + 30,
+top: obj.top + 30
+});
+
+canvas.add(clone);
+canvas.setActiveObject(clone);
+canvas.renderAll();
+updateLayers();
+});
+}
+}
+let isDrawing=false;
+
+function enableBezierPen(){
+bezierMode = true;
+canvas.isDrawingMode = false;
+
+bezierPoints = [];
+activeBezierPath = null;
+
+canvas.selection = false;
+}
+
+function disablePen(){
+canvas.isDrawingMode = false;
+isDrawing=false;
+}
+
+function lockObj(index){
+const obj = canvas.getObjects()[index];
+if(obj){
+obj.selectable = !obj.selectable;
+obj.evented = obj.selectable;
+canvas.renderAll();
+}
+}
+
+function deleteObjByIndex(index){
+const obj = canvas.getObjects()[index];
+if(obj){
+canvas.remove(obj);
+updateLayers();
+}
+}
+canvas.on('selection:created', updateInspector);
+canvas.on('selection:updated', updateInspector);
+
+function updateInspector(){
+const obj = canvas.getActiveObject();
+if(!obj) return;
+
+document.getElementById("opacity").value = obj.opacity || 1;
+document.getElementById("rotate").value = obj.angle || 0;
+
+if(obj.type === "i-text"){
+document.getElementById("textInput").value = obj.text;
+}
+}
+function bringForward(){
+const obj = canvas.getActiveObject();
+if(obj){
+canvas.bringForward(obj);
+canvas.renderAll();
+updateLayers();
+}
+}
+
+function sendBackward(){
+const obj = canvas.getActiveObject();
+if(obj){
+canvas.sendBackwards(obj);
+canvas.renderAll();
+updateLayers();
+}
+}
+function addShadow(){
+const obj = canvas.getActiveObject();
+if(obj){
+obj.set("shadow", "2px 2px 10px rgba(0,0,0,0.5)");
+canvas.renderAll();
+}
+}
+
+function addOutline(){
+const obj = canvas.getActiveObject();
+if(obj && obj.type==="i-text"){
+obj.set("stroke","#fff");
+obj.set("strokeWidth",2);
+canvas.renderAll();
+}
+}
+function alignCenter(){
+const obj = canvas.getActiveObject();
+if(obj){
+obj.centerH();
+canvas.renderAll();
+}
+}
+
+function alignMiddle(){
+const obj = canvas.getActiveObject();
+if(obj){
+obj.centerV();
+canvas.renderAll();
+}
+}
+function duplicate(){
+const obj = canvas.getActiveObject();
+if(obj){
+obj.clone(clone=>{
+clone.set({
+left: obj.left + 20,
+top: obj.top + 20
+});
+canvas.add(clone);
+canvas.setActiveObject(clone);
+canvas.renderAll();
+updateLayers();
+});
+}
+}
+document.addEventListener("keydown",(e)=>{
+
+const obj = canvas.getActiveObject();
+
+if(e.key==="Delete" && obj){
+canvas.remove(obj);
+updateLayers();
+}
+
+if(e.ctrlKey && e.key==="d"){
+duplicate();
+}
+
+});
+
+let currentUser = null;
+
+function login(){
+const name = document.getElementById("username").value;
+
+if(!name){
+alert("Enter username");
+return;
+}
+
+currentUser = name;
+
+localStorage.setItem("hb_user", name);
+
+alert("Welcome " + name);
+
+loadUserProjects();
+}
+
+function logout(){
+currentUser = null;
+localStorage.removeItem("hb_user");
+alert("Logged out");
+}
+window.onload = ()=>{
+
+const saved = localStorage.getItem('hb-project');
+
+if(saved){
+canvas.loadFromJSON(saved,()=>{
+canvas.renderAll();
+drawArtboardBorder();
+updateLayers();
+});
+}else{
+drawArtboardBorder();
+}
+
+};
+function loadUserProjects(){
+
+if(!currentUser) return;
+
+let all = JSON.parse(localStorage.getItem("hb_cloud") || "{}");
+
+let projects = all[currentUser] || [];
+
+let box = document.getElementById("projectList");
+
+box.innerHTML = "";
+
+projects.forEach((p,i)=>{
+
+let div = document.createElement("div");
+div.className = "layer";
+div.innerText = "Project " + (i+1);
+
+div.onclick = ()=>{
+
+canvas.loadFromJSON(p.data, ()=>{
+canvas.renderAll();
+});
+
+};
+
+box.appendChild(div);
+
+});
+
+}
+let mode = "select";
+
+function setMode(m){
+mode = m;
+
+if(m === "pen"){
+enablePen();
+}
+
+if(m === "select"){
+disablePen();
+}
+}
+let path, isDrawingPath = false;
+
+canvas.on("mouse:down", function(o){
+
+if(mode !== "pen") return;
+
+let pointer = canvas.getPointer(o.e);
+
+path = new fabric.Path(`M ${pointer.x} ${pointer.y}`, {
+stroke: "#00e5ff",
+fill: "",
+strokeWidth: 2
+});
+
+canvas.add(path);
+isDrawingPath = true;
+
+});
+
+canvas.on("mouse:move", function(o){
+
+if(!isDrawingPath || mode !== "pen") return;
+
+let pointer = canvas.getPointer(o.e);
+
+let p = path.path;
+
+p.push(["L", pointer.x, pointer.y]);
+
+canvas.renderAll();
+
+});
+
+canvas.on("mouse:up", function(){
+isDrawingPath = false;
+});
+canvas.on("selection:created", function(e){
+let obj = e.target;
+
+obj.set({
+transparentCorners: false,
+cornerColor: "#00e5ff",
+borderColor: "#7b00ff",
+cornerSize: 10,
+padding: 5
+});
+
+canvas.renderAll();
+});
+function alignLeft(){
+let obj = canvas.getActiveObject();
+if(obj){
+obj.set({ left: 50 });
+canvas.renderAll();
+}
+}
+
+function alignCenter(){
+let obj = canvas.getActiveObject();
+if(obj){
+obj.set({ left: canvas.width/2 - obj.width/2 });
+canvas.renderAll();
+}
+}
+
+function alignRight(){
+let obj = canvas.getActiveObject();
+if(obj){
+obj.set({ left: canvas.width - obj.width - 50 });
+canvas.renderAll();
+}
+}
+function addGlow(){
+let obj = canvas.getActiveObject();
+if(obj){
+obj.set("shadow", {
+color: "#00e5ff",
+blur: 20,
+offsetX: 0,
+offsetY: 0
+});
+canvas.renderAll();
+}
+}
+
+function addDropShadow(){
+let obj = canvas.getActiveObject();
+if(obj){
+obj.set("shadow", "5px 5px 10px rgba(0,0,0,0.5)");
+canvas.renderAll();
+}
+}
+canvas.on("object:moving", function(e){
+let obj = e.target;
+
+obj.set({
+left: Math.round(obj.left / 10) * 10,
+top: Math.round(obj.top / 10) * 10
+});
+});
+canvas.on("object:selected", function(e){
+document.addEventListener("keydown", function(ev){
+if(ev.key === "d" && ev.ctrlKey){
+let obj = canvas.getActiveObject();
+
+obj.clone(function(clone){
+clone.set({
+left: obj.left + 20,
+top: obj.top + 20
+});
+
+canvas.add(clone);
+canvas.renderAll();
+});
+}
+});
+});
+let unit = "px";
+
+// conversion helpers
+function toPx(value){
+if(unit === "px") return value;
+if(unit === "mm") return value * 3.78;
+if(unit === "cm") return value * 37.8;
+}
+
+function fromPx(value){
+if(unit === "px") return value;
+if(unit === "mm") return value / 3.78;
+if(unit === "cm") return value / 37.8;
+}
+function applyArtboardSize(){
+
+let w = parseFloat(document.getElementById("boardWidth").value);
+let h = parseFloat(document.getElementById("boardHeight").value);
+
+unit = document.getElementById("unitSelect").value;
+
+// convert to pixels for canvas engine
+let widthPx = toPx(w);
+let heightPx = toPx(h);
+
+// resize canvas
+canvas.setWidth(widthPx);
+canvas.setHeight(heightPx);
+
+// update UI info
+document.getElementById("boardInfo").innerText =
+`Artboard: ${w} x ${h} ${unit}`;
+
+canvas.renderAll();
+
+drawArtboardBorder();
+}
+function drawArtboardBorder(){
+
+// remove old border if exists
+canvas.getObjects().forEach(o=>{
+if(o.isArtboard) canvas.remove(o);
+});
+
+let border = new fabric.Rect({
+left: 0,
+top: 0,
+width: canvas.getWidth(),
+height: canvas.getHeight(),
+fill: "transparent",
+stroke: "rgba(255,255,255,0.3)",
+strokeWidth: 1,
+selectable: false,
+evented: false
+});
+
+border.isArtboard = true;
+
+canvas.add(border);
+canvas.sendToBack(border);
+canvas.renderAll();
+}
+setInterval(()=>{
+document.getElementById("boardInfo").innerText =
+`Artboard: ${fromPx(canvas.width).toFixed(0)} x ${fromPx(canvas.height).toFixed(0)} ${unit}`;
+},1000);
+let penMode = false;
+let points = [];
+let activePath = null;
+
+canvas.on("mouse:down", function(opt){
+
+if(!penMode) return;
+
+let pointer = canvas.getPointer(opt.e);
+
+points.push({x: pointer.x, y: pointer.y});
+
+if(points.length === 1){
+activePath = new fabric.Path(`M ${pointer.x} ${pointer.y}`, {
+fill: "",
+stroke: "#00e5ff",
+strokeWidth: 2,
+objectCaching: false
+});
+
+canvas.add(activePath);
+}else{
+
+let pathData = "M " + points[0].x + " " + points[0].y;
+
+for(let i=1;i<points.length;i++){
+pathData += ` L ${points[i].x} ${points[i].y}`;
+}
+
+activePath.set({ path: fabric.Path.parsePath(pathData) });
+
+canvas.renderAll();
+}
+
+});
+
+canvas.on("mouse:dblclick", function(){
+
+if(!penMode) return;
+
+penMode = false;
+
+if(activePath){
+activePath.set({ selectable: true });
+canvas.renderAll();
+}
+
+canvas.selection = true;
+});
+
+canvas.on("selection:created", function(e){
+
+let obj = e.target;
+
+if(obj && obj.type === "path"){
+
+obj.set({
+stroke: "#00e5ff",
+strokeWidth: 3
+});
+
+canvas.renderAll();
+
+}
+});
+
+canvas.on("object:moving", function(e){
+
+if(e.target && e.target.type === "path"){
+canvas.renderAll();
+}
+
+});
+
+function exitPen(){
+penMode = false;
+canvas.selection = true;
+points = [];
+activePath = null;
+}
+let bezierMode = false;
+let bezierPoints = [];
+let activeBezierPath = null;
+canvas.on("mouse:down", function(opt){
+
+if(!bezierMode) return;
+
+let p = canvas.getPointer(opt.e);
+
+// first anchor
+if(bezierPoints.length === 0){
+
+bezierPoints.push({
+x:p.x,
+y:p.y,
+cp1x:p.x,
+cp1y:p.y,
+cp2x:p.x,
+cp2y:p.y
+});
+
+activeBezierPath = new fabric.Path(`M ${p.x} ${p.y}`, {
+fill:"",
+stroke:"#00e5ff",
+strokeWidth:2,
+objectCaching:false
+});
+
+canvas.add(activeBezierPath);
+
+return;
+}
+
+// add new anchor with default handles
+bezierPoints.push({
+x:p.x,
+y:p.y,
+cp1x:p.x - 50,
+cp1y:p.y - 50,
+cp2x:p.x + 50,
+cp2y:p.y + 50
+});
+
+updateBezierPath();
+
+});
+
+function updateBezierPath(){
+
+if(bezierPoints.length < 2) return;
+
+let d = `M ${bezierPoints[0].x} ${bezierPoints[0].y}`;
+
+for(let i=1;i<bezierPoints.length;i++){
+
+let p0 = bezierPoints[i-1];
+let p1 = bezierPoints[i];
+
+d += ` C ${p0.cp2x} ${p0.cp2y}, ${p1.cp1x} ${p1.cp1y}, ${p1.x} ${p1.y}`;
+
+}
+
+activeBezierPath.set({ path: fabric.Path.parsePath(d) });
+
+canvas.renderAll();
+
+}
+
+canvas.on("mouse:move", function(opt){
+
+if(!bezierMode) return;
+if(bezierPoints.length === 0) return;
+
+let p = canvas.getPointer(opt.e);
+
+let last = bezierPoints[bezierPoints.length - 1];
+
+// live adjust last control point
+last.cp2x = p.x;
+last.cp2y = p.y;
+
+updateBezierPath();
+
+});
+
+canvas.on("mouse:dblclick", function(){
+
+if(!bezierMode) return;
+
+bezierMode = false;
+canvas.selection = true;
+
+if(activeBezierPath){
+activeBezierPath.set({ selectable:true });
+canvas.renderAll();
+}
+
+});
+</script>
+
+</body>
+</html>
