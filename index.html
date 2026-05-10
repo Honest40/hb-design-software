@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
 
@@ -17,312 +19,245 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
 
 <style>
-
-/* =========================================
-ROOT
-========================================= */
-
 :root{
---cyan:#00e5ff;
---purple:#7b00ff;
---pink:#ff00c8;
---dark:#050816;
---glass:rgba(255,255,255,.06);
+  --cyan:#00e5ff;
+  --purple:#7b00ff;
+  --pink:#ff00c8;
+  --dark:#050816;
+  --panel:rgba(255,255,255,.04);
+  --glass:rgba(255,255,255,.06);
 }
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body{
-font-family:'Poppins',sans-serif;
-background:#050816;
-overflow:hidden;
-color:white;
+  font-family:'Poppins',sans-serif;
+  background:var(--dark);
+  overflow:hidden;
+  color:white;
 }
 
-/* =========================================
-MAIN LAYOUT
-========================================= */
+/* ===================== APP LAYOUT ===================== */
 
 .editor{
-display:grid;
-grid-template-columns:90px 260px 1fr 320px;
-height:100vh;
+  display:flex;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
 }
 
-/* =========================================
-LEFT TOOLBAR
-========================================= */
+/* ===================== LEFT TOOLBAR ===================== */
 
 .toolbar{
-background:rgba(255,255,255,.04);
-backdrop-filter:blur(20px);
-border-right:1px solid rgba(255,255,255,.08);
-
-display:flex;
-flex-direction:column;
-align-items:center;
-padding:20px 10px;
-gap:15px;
+  width:80px;
+  min-width:80px;
+  background:var(--panel);
+  backdrop-filter:blur(20px);
+  border-right:1px solid rgba(255,255,255,.08);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:10px;
+  gap:10px;
+  overflow-y:auto;
 }
 
 .tool-btn{
-width:60px;
-height:60px;
-
-border:none;
-border-radius:20px;
-
-background:rgba(255,255,255,.06);
-
-color:white;
-font-size:22px;
-
-cursor:pointer;
-
-transition:.3s;
+  width:55px;
+  height:55px;
+  border:none;
+  border-radius:14px;
+  background:var(--glass);
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  transition:.25s;
 }
 
 .tool-btn:hover{
-transform:translateY(-5px);
-box-shadow:0 0 20px var(--cyan);
+  transform:translateY(-3px);
+  box-shadow:0 0 15px var(--cyan);
 }
 
-/* =========================================
-LEFT PANEL
-========================================= */
+/* ===================== LEFT PANEL ===================== */
 
 .left-panel{
-background:rgba(255,255,255,.03);
-border-right:1px solid rgba(255,255,255,.06);
-
-padding:20px;
-overflow:auto;
+  width:280px;
+  min-width:280px;
+  background:var(--panel);
+  border-right:1px solid rgba(255,255,255,.08);
+  padding:15px;
+  overflow-y:auto;
 }
 
-/* =========================================
-CANVAS AREA
-========================================= */
+/* ===================== CANVAS AREA ===================== */
 
 .canvas-area{
-position:relative;
-overflow:auto;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-background:
-linear-gradient(45deg,#0a1024,#050816);
+  flex:1;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(45deg,#0a1024,#050816);
+  overflow:auto;
 }
 
 /* GRID */
-
 .canvas-area::before{
-content:'';
-position:absolute;
-inset:0;
-
-background-image:
-linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-
-background-size:40px 40px;
-
-pointer-events:none;
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
 }
 
-/* =========================================
-CANVAS
-========================================= */
-
+/* CANVAS */
 canvas{
-border:1px solid rgba(255,255,255,.08);
-box-shadow:
-0 0 50px rgba(0,0,0,.5),
-0 0 40px rgba(0,229,255,.08);
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 0 40px rgba(0,0,0,.6);
+  max-width:100%;
 }
 
-/* =========================================
-RIGHT PANEL
-========================================= */
+/* ===================== RIGHT PANEL ===================== */
 
 .right-panel{
-background:rgba(255,255,255,.03);
-border-left:1px solid rgba(255,255,255,.06);
-
-padding:20px;
-overflow:auto;
+  width:320px;
+  min-width:320px;
+  background:var(--panel);
+  border-left:1px solid rgba(255,255,255,.08);
+  padding:15px;
+  overflow-y:auto;
 }
 
-/* =========================================
-PANELS
-========================================= */
+/* ===================== UI ELEMENTS ===================== */
 
 .panel-title{
-font-family:'Orbitron';
-margin-bottom:20px;
-letter-spacing:2px;
+  font-family:'Orbitron';
+  margin:15px 0;
+  letter-spacing:2px;
 }
 
 .control-group{
-margin-bottom:20px;
+  margin-bottom:15px;
 }
 
 .control-group label{
-display:block;
-margin-bottom:10px;
-font-size:14px;
+  font-size:13px;
+  display:block;
+  margin-bottom:6px;
+  opacity:.8;
 }
 
 .control-group input,
 .control-group select{
-width:100%;
-padding:12px;
-
-background:rgba(255,255,255,.06);
-
-border:none;
-outline:none;
-
-border-radius:12px;
-
-color:white;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:rgba(255,255,255,.06);
+  color:white;
+  outline:none;
 }
 
-/* =========================================
-TOP BAR
-========================================= */
+/* ===================== TOP BAR ===================== */
 
 .topbar{
-position:absolute;
-top:20px;
-left:50%;
-transform:translateX(-50%);
-
-padding:15px 25px;
-
-border-radius:20px;
-
-background:rgba(255,255,255,.05);
-
-backdrop-filter:blur(20px);
-
-display:flex;
-gap:15px;
-
-z-index:999;
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(20px);
+  padding:10px;
+  border-radius:15px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  z-index:1000;
 }
 
 .top-btn{
-padding:12px 18px;
-
-border:none;
-border-radius:12px;
-
-background:
-linear-gradient(
-45deg,
-var(--cyan),
-var(--purple)
-);
-
-color:white;
-cursor:pointer;
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(45deg,var(--cyan),var(--purple));
+  color:white;
+  cursor:pointer;
+  font-size:12px;
 }
 
-/* =========================================
-LAYERS
-========================================= */
+/* ===================== LAYERS ===================== */
 
 .layer{
-padding:12px;
-border-radius:12px;
-
-background:rgba(255,255,255,.05);
-
-margin-bottom:10px;
-
-cursor:pointer;
+  padding:10px;
+  background:rgba(255,255,255,.05);
+  border-radius:10px;
+  margin-bottom:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
 }
 
-/* =========================================
-RESPONSIVE
-========================================= */
+/* ===================== RESPONSIVE ===================== */
 
-@media(max-width:1100px){
+@media(max-width:1024px){
 
-.editor{
-grid-template-columns:80px 1fr;
-}
+  body{
+    overflow:auto;
+  }
 
-.left-panel,
-.right-panel{
-display:none;
-}
+  .editor{
+    flex-direction:column;
+    height:auto;
+  }
 
+  .toolbar{
+    flex-direction:row;
+    width:100%;
+    height:70px;
+    position:fixed;
+    bottom:0;
+    left:0;
+    z-index:999;
+    overflow-x:auto;
+  }
+
+  .left-panel,
+  .right-panel{
+    display:none;
+  }
+
+  .canvas-area{
+    width:100%;
+    height:calc(100vh - 70px);
+    padding-bottom:70px;
+  }
+
+  canvas{
+    width:100% !important;
+    height:auto !important;
+  }
 }
 
 @media(max-width:768px){
+  .tool-btn{
+    width:48px;
+    height:48px;
+    font-size:18px;
+  }
 
-.toolbar{
-flex-direction:row;
-overflow-x:auto;
-width:100%;
-height:80px;
-position:fixed;
-bottom:0;
-left:0;
-z-index:999;
-}
-
-.tool-btn{
-flex-shrink:0;
-}
-
-.editor{
-grid-template-columns:1fr;
-}
-
-.right-panel{
-display:none;
-}
-
-.canvas-area{
-padding-bottom:100px;
-}
-
-}
-.toolbar::-webkit-scrollbar{
-display:none;
-}
-
-.layer button{
-margin-left:5px;
-background:#111;
-color:white;
-border:none;
-padding:3px 6px;
-border-radius:5px;
-cursor:pointer;
-}
-.layer{
-display:flex;
-justify-content:space-between;
-align-items:center;
-cursor:pointer;
-}
-
-.layer button{
-background:#111;
-border:none;
-color:white;
-padding:3px 6px;
-border-radius:5px;
-margin-left:4px;
+  .topbar{
+    width:95%;
+  }
 }
 </style>
 </head>
@@ -332,9 +267,6 @@ margin-left:4px;
 <!-- TOPBAR -->
 
 <div class="topbar">
-    <input id="username" placeholder="Username" style="padding:8px;border-radius:8px;border:none;">
-<button class="top-btn" onclick="login()">Login</button>
-<button class="top-btn" onclick="logout()">Logout</button>
 
 <button class="top-btn" onclick="exportPNG()">
 Export PNG
@@ -353,6 +285,8 @@ Clear
 </button>
 <button class="top-btn" onclick="newPage()">New Page</button>
 
+<button class="top-btn" onclick="undo()">Undo</button>
+<button class="top-btn" onclick="redo()">Redo</button>
 </div>
 
 <!-- MAIN -->
@@ -585,7 +519,7 @@ FABRIC
 
 const canvas = new fabric.Canvas('canvas',{
 
-backgroundColor:'#0f172a',
+backgroundColor:'#ffffff',
 preserveObjectStacking:true
 
 });
@@ -743,73 +677,49 @@ EXPORT
 ========================================= */
 
 function exportPNG(){
-
-const link=document.createElement('a');
-
-link.href=canvas.toDataURL({
-format:'png'
-});
-
-link.download='hb-graphics-design.png';
-
-link.click();
-
+  const link = document.createElement("a");
+  link.download = "hb-graphics.png";
+  link.href = canvas.toDataURL({ format: "png", quality: 1 });
+  link.click();
 }
 
 function exportJPG(){
-
-const link=document.createElement('a');
-
-link.href=canvas.toDataURL({
-format:'jpeg'
-});
-
-link.download='hb-graphics-design.jpg';
-
-link.click();
-
+  const link = document.createElement("a");
+  link.download = "hb-graphics.jpg";
+  link.href = canvas.toDataURL({ format: "jpeg", quality: 1 });
+  link.click();
 }
 
-/* =========================================
-SAVE PROJECT
-========================================= */
+function exportSVG(){
+  const svg = canvas.toSVG();
+  const blob = new Blob([svg], { type: "image/svg+xml" });
+  const link = document.createElement("a");
+  link.download = "hb-graphics.svg";
+  link.href = URL.createObjectURL(blob);
+  link.click();
+}
 
 function saveProject(){
-
-if(!currentUser){
-alert("Please login first");
-return;
+  const data = JSON.stringify(canvas.toJSON());
+  localStorage.setItem("hb_project", data);
+  alert("Project saved!");
 }
 
-const data = canvas.toJSON();
-
-let all = JSON.parse(localStorage.getItem("hb_cloud") || "{}");
-
-if(!all[currentUser]) all[currentUser] = [];
-
-all[currentUser].push({
-id: Date.now(),
-data:data
-});
-
-localStorage.setItem("hb_cloud", JSON.stringify(all));
-
-alert("Saved to cloud ✔");
-
-loadUserProjects();
+function loadProject(){
+  const data = localStorage.getItem("hb_project");
+  if(data){
+    canvas.loadFromJSON(data, () => canvas.renderAll());
+  }
 }
 /* =========================================
 CLEAR
 ========================================= */
 
 function clearCanvas(){
-
-canvas.clear();
-
-canvas.backgroundColor='#0f172a';
-
+  canvas.clear();
+  canvas.backgroundColor = "#0f172a";
+  canvas.renderAll();
 }
-
 /* =========================================
 LAYERS
 ========================================= */
@@ -1077,19 +987,17 @@ updateLayers();
 }
 let isDrawing=false;
 
-function enableBezierPen(){
-bezierMode = true;
-canvas.isDrawingMode = false;
+let isDrawingPen = false;
+let currentPath = null;
 
-bezierPoints = [];
-activeBezierPath = null;
-
-canvas.selection = false;
+function enablePen(){
+  isDrawingPen = true;
+  canvas.isDrawingMode = false;
 }
 
 function disablePen(){
-canvas.isDrawingMode = false;
-isDrawing=false;
+  isDrawingPen = false;
+  currentPath = null;
 }
 
 function lockObj(index){
@@ -1122,22 +1030,20 @@ if(obj.type === "i-text"){
 document.getElementById("textInput").value = obj.text;
 }
 }
-function bringForward(){
-const obj = canvas.getActiveObject();
-if(obj){
-canvas.bringForward(obj);
-canvas.renderAll();
-updateLayers();
-}
+function bringFront(){
+  const obj = canvas.getActiveObject();
+  if(obj){
+    canvas.bringToFront(obj);
+    canvas.renderAll();
+  }
 }
 
-function sendBackward(){
-const obj = canvas.getActiveObject();
-if(obj){
-canvas.sendBackwards(obj);
-canvas.renderAll();
-updateLayers();
-}
+function sendBack(){
+  const obj = canvas.getActiveObject();
+  if(obj){
+    canvas.sendToBack(obj);
+    canvas.renderAll();
+  }
 }
 function addShadow(){
 const obj = canvas.getActiveObject();
@@ -1155,14 +1061,6 @@ obj.set("strokeWidth",2);
 canvas.renderAll();
 }
 }
-function alignCenter(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.centerH();
-canvas.renderAll();
-}
-}
-
 function alignMiddle(){
 const obj = canvas.getActiveObject();
 if(obj){
@@ -1200,45 +1098,6 @@ duplicate();
 
 });
 
-let currentUser = null;
-
-function login(){
-const name = document.getElementById("username").value;
-
-if(!name){
-alert("Enter username");
-return;
-}
-
-currentUser = name;
-
-localStorage.setItem("hb_user", name);
-
-alert("Welcome " + name);
-
-loadUserProjects();
-}
-
-function logout(){
-currentUser = null;
-localStorage.removeItem("hb_user");
-alert("Logged out");
-}
-window.onload = ()=>{
-
-const saved = localStorage.getItem('hb-project');
-
-if(saved){
-canvas.loadFromJSON(saved,()=>{
-canvas.renderAll();
-drawArtboardBorder();
-updateLayers();
-});
-}else{
-drawArtboardBorder();
-}
-
-};
 function loadUserProjects(){
 
 if(!currentUser) return;
@@ -1285,22 +1144,6 @@ disablePen();
 }
 let path, isDrawingPath = false;
 
-canvas.on("mouse:down", function(o){
-
-if(mode !== "pen") return;
-
-let pointer = canvas.getPointer(o.e);
-
-path = new fabric.Path(`M ${pointer.x} ${pointer.y}`, {
-stroke: "#00e5ff",
-fill: "",
-strokeWidth: 2
-});
-
-canvas.add(path);
-isDrawingPath = true;
-
-});
 
 canvas.on("mouse:move", function(o){
 
@@ -1376,31 +1219,53 @@ canvas.renderAll();
 }
 }
 canvas.on("object:moving", function(e){
-let obj = e.target;
-
-obj.set({
-left: Math.round(obj.left / 10) * 10,
-top: Math.round(obj.top / 10) * 10
-});
+  let obj = e.target;
+  obj.set({
+    left: Math.round(obj.left / 5) * 5,
+    top: Math.round(obj.top / 5) * 5
+  });
 });
 canvas.on("object:selected", function(e){
-document.addEventListener("keydown", function(ev){
-if(ev.key === "d" && ev.ctrlKey){
-let obj = canvas.getActiveObject();
+document.addEventListener("keydown", function(e) {
 
-obj.clone(function(clone){
-clone.set({
-left: obj.left + 20,
-top: obj.top + 20
-});
+  // Ctrl + Z → Undo
+  if (e.ctrlKey && e.key.toLowerCase() === "z") {
+    e.preventDefault();
+    undo();
+  }
 
-canvas.add(clone);
-canvas.renderAll();
+  // Ctrl + Y → Redo
+  if (e.ctrlKey && e.key.toLowerCase() === "y") {
+    e.preventDefault();
+    redo();
+  }
+
+  // Delete key → remove object
+  if (e.key === "Delete") {
+    const obj = canvas.getActiveObject();
+    if (obj) {
+      canvas.remove(obj);
+    }
+  }
+
+  // Ctrl + D → duplicate
+  if (e.ctrlKey && e.key.toLowerCase() === "d") {
+    e.preventDefault();
+    const obj = canvas.getActiveObject();
+    if (obj) {
+      obj.clone(clone => {
+        clone.set({
+          left: obj.left + 20,
+          top: obj.top + 20
+        });
+        canvas.add(clone);
+        canvas.setActiveObject(clone);
+      });
+    }
+  }
+
 });
-}
-});
-});
-let unit = "px";
+let unit = "cm";
 
 // conversion helpers
 function toPx(value){
@@ -1471,35 +1336,26 @@ let points = [];
 let activePath = null;
 
 canvas.on("mouse:down", function(opt){
+  if(!isDrawingPen) return;
 
-if(!penMode) return;
+  const pointer = canvas.getPointer(opt.e);
 
-let pointer = canvas.getPointer(opt.e);
+  currentPath = new fabric.Path(`M ${pointer.x} ${pointer.y}`, {
+    stroke: "#00e5ff",
+    fill: "",
+    strokeWidth: 2
+  });
 
-points.push({x: pointer.x, y: pointer.y});
-
-if(points.length === 1){
-activePath = new fabric.Path(`M ${pointer.x} ${pointer.y}`, {
-fill: "",
-stroke: "#00e5ff",
-strokeWidth: 2,
-objectCaching: false
+  canvas.add(currentPath);
 });
 
-canvas.add(activePath);
-}else{
+canvas.on("mouse:move", function(opt){
+  if(!isDrawingPen || !currentPath) return;
 
-let pathData = "M " + points[0].x + " " + points[0].y;
+  const pointer = canvas.getPointer(opt.e);
+  currentPath.path.push(["L", pointer.x, pointer.y]);
 
-for(let i=1;i<points.length;i++){
-pathData += ` L ${points[i].x} ${points[i].y}`;
-}
-
-activePath.set({ path: fabric.Path.parsePath(pathData) });
-
-canvas.renderAll();
-}
-
+  canvas.renderAll();
 });
 
 canvas.on("mouse:dblclick", function(){
@@ -1549,35 +1405,6 @@ activePath = null;
 let bezierMode = false;
 let bezierPoints = [];
 let activeBezierPath = null;
-canvas.on("mouse:down", function(opt){
-
-if(!bezierMode) return;
-
-let p = canvas.getPointer(opt.e);
-
-// first anchor
-if(bezierPoints.length === 0){
-
-bezierPoints.push({
-x:p.x,
-y:p.y,
-cp1x:p.x,
-cp1y:p.y,
-cp2x:p.x,
-cp2y:p.y
-});
-
-activeBezierPath = new fabric.Path(`M ${p.x} ${p.y}`, {
-fill:"",
-stroke:"#00e5ff",
-strokeWidth:2,
-objectCaching:false
-});
-
-canvas.add(activeBezierPath);
-
-return;
-}
 
 // add new anchor with default handles
 bezierPoints.push({
@@ -1644,6 +1471,90 @@ canvas.renderAll();
 }
 
 });
+
+let undoStack = [];
+let redoStack = [];
+
+function saveState(){
+  redoStack = [];
+  undoStack.push(JSON.stringify(canvas));
+}
+
+function undo(){
+  if(undoStack.length > 0){
+    redoStack.push(JSON.stringify(canvas));
+    const state = undoStack.pop();
+    canvas.loadFromJSON(state, () => canvas.renderAll());
+  }
+}
+
+function redo(){
+  if(redoStack.length > 0){
+    undoStack.push(JSON.stringify(canvas));
+    const state = redoStack.pop();
+    canvas.loadFromJSON(state, () => canvas.renderAll());
+  }
+}
+
+// redo
+function redo() {
+  if (redoStack.length === 0) return;
+
+  isRestoring = true;
+
+  history.push(JSON.stringify(canvas));
+
+  let state = redoStack.pop();
+
+  canvas.loadFromJSON(state, () => {
+    canvas.renderAll();
+    isRestoring = false;
+  });
+}
+
+canvas.on('object:added', saveState);
+canvas.on('object:modified', saveState);
+canvas.on('object:removed', saveState);
+
+canvas.on('mouse:wheel', function(opt){
+  let zoom = canvas.getZoom();
+  zoom *= 0.999 ** opt.e.deltaY;
+
+  if(zoom > 3) zoom = 3;
+  if(zoom < 0.3) zoom = 0.3;
+
+  canvas.zoomToPoint({ x: opt.e.offsetX, y: opt.e.offsetY }, zoom);
+});
+canvas.selection = true;
+canvas.selectionColor = "rgba(0,229,255,0.2)";
+function toggleObj(index){
+  const obj = canvas.getObjects()[index];
+  if(obj){
+    obj.visible = !obj.visible;
+    canvas.renderAll();
+  }
+}
+
+function lockObj(index){
+  const obj = canvas.getObjects()[index];
+  if(obj){
+    obj.selectable = !obj.selectable;
+    obj.evented = obj.selectable;
+    canvas.renderAll();
+  }
+}
+canvas.selection = true;
+canvas.preserveObjectStacking = true;
+
+function resizeCanvas(){
+  const container = document.querySelector(".canvas-area");
+  canvas.setWidth(container.clientWidth);
+  canvas.setHeight(container.clientHeight);
+  canvas.renderAll();
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
 </script>
 
 </body>
