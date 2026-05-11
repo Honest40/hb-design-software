@@ -349,7 +349,7 @@ Open Editor
 
 </div>
 
-</section>
+</section> 
 
 <!-- FEATURES -->
 <section class="features">
@@ -386,71 +386,51 @@ Open Editor
 
 <script>
 
-/* =========================
-LOCAL STORAGE
-========================= */
-
 const storageKey = "_hbgraphics";
 
-let settings = {};
-
-try{
-settings = JSON.parse(localStorage.getItem(storageKey)) || {};
-}catch(e){
-settings = {};
-}
-
 /* =========================
-LAUNCH EDITOR
+START APP
 ========================= */
 
 function launchEditor(){
 
-document.getElementById("cap").style.opacity = "0";
+alert("HB Graphics Editor Loading...");
 
-setTimeout(()=>{
+/* Example fallback editor */
+document.body.innerHTML = `
 
-settings.started = true;
+<div style="
+width:100vw;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0a0010;
+color:white;
+font-family:Arial;
+flex-direction:column;
+">
 
-localStorage.setItem(
-storageKey,
-JSON.stringify(settings)
-);
+<h1 style="font-size:60px;">HB Graphics Studio</h1>
 
-/* LOAD FILES */
-loadFile("style/all09.css","css");
-loadFile("code/ext/ext1777889088.js","js");
-loadFile("code/pp/pp1777757958.js","js");
+<p style="opacity:.7;">
+Your editor system is not connected yet.
+</p>
 
-document.getElementById("cap").remove();
+<canvas id="myCanvas"
+width="1000"
+height="600"
+style="
+background:white;
+border-radius:20px;
+margin-top:30px;
+box-shadow:0 0 40px rgba(0,0,0,.5);
+">
+</canvas>
 
-},400);
+</div>
 
-}
-
-/* =========================
-LOAD FILES
-========================= */
-
-function loadFile(path,type){
-
-let el;
-
-if(type === "css"){
-
-el = document.createElement("link");
-el.rel = "stylesheet";
-el.href = path;
-
-}else{
-
-el = document.createElement("script");
-el.src = path;
-el.defer = true;
-
-}
-
-document.head.appendChild(el);
+`;
 
 }
 
@@ -458,7 +438,7 @@ document.head.appendChild(el);
 AUTO START
 ========================= */
 
-if(window.location.hash || settings.started){
+if(window.location.hash){
 launchEditor();
 }
 
