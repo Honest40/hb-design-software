@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 
-<title>HB Graphics AI Studio Pro V3</title>
+<title>HB Graphics | Online Design Software</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="description"
+content="HB Graphics is a free professional online design software for editing photos, creating graphics, applying effects, adding text, and designing directly in your browser." />
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta name="theme-color" content="#0a0010" />
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+<link rel="icon" type="image/png" href="promo/icon512.png" />
+<link rel="apple-touch-icon" href="promo/icon512.png" />
+<link rel="manifest" href="manifest.json" />
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
 :root{
---bg:#050816;
---panel:rgba(255,255,255,.06);
---glass:rgba(255,255,255,.08);
---cyan:#00e5ff;
---purple:#7b00ff;
---pink:#ff00c8;
---text:#ffffff;
+--primary:#3482f6;
+--bg:#0a0010;
+--bg2:#171325;
+--text:#f2f2f2;
+--glass:rgba(255,255,255,.06);
 }
 
 *{
@@ -33,1999 +33,435 @@ padding:0;
 box-sizing:border-box;
 }
 
+html{
+scroll-behavior:smooth;
+}
+
 body{
-font-family:Poppins,sans-serif;
-background:var(--bg);
-overflow:hidden;
-color:white;
-height:100vh;
-}
-
-.editor{
-display:flex;
-height:100vh;
-width:100vw;
-}
-
-.sidebar,
-.rightbar{
-width:300px;
-background:rgba(255,255,255,.05);
-backdrop-filter:blur(20px);
-padding:15px;
-overflow:auto;
-z-index:5;
-}
-
-.sidebar{
-border-right:1px solid rgba(255,255,255,.1);
-}
-
-.rightbar{
-border-left:1px solid rgba(255,255,255,.1);
-}
-
-.canvas-area{
-flex:1;
-position:relative;
-overflow:hidden;
-display:flex;
-justify-content:center;
-align-items:center;
-
+font-family:'Inter',sans-serif;
 background:
-radial-gradient(circle at top left,#10224e 0%,#050816 45%),
-radial-gradient(circle at bottom right,#2d004f 0%,transparent 35%),
-#050816;
+radial-gradient(circle at top,#202040 0%,#0a0010 70%);
+color:var(--text);
+overflow-x:hidden;
+line-height:1.6;
 }
 
-canvas{
-border-radius:20px;
-box-shadow:0 0 60px rgba(0,0,0,.5);
+/* MAIN WRAPPER */
+#cap{
+max-width:1300px;
+margin:auto;
+padding:20px;
+animation:fadeIn 1s ease;
 }
 
-.topbar{
-position:absolute;
-top:15px;
-left:50%;
-transform:translateX(-50%);
+/* NAVBAR */
+#bar{
 display:flex;
-gap:10px;
-padding:10px;
-border-radius:20px;
-background:rgba(255,255,255,.07);
-backdrop-filter:blur(15px);
-z-index:999;
+align-items:center;
+gap:20px;
+padding:20px 0;
+flex-wrap:wrap;
 }
 
-.top-btn{
-padding:10px 15px;
-border:none;
+.logo-wrap{
+display:flex;
+align-items:center;
+gap:12px;
+margin-right:auto;
+}
+
+.logo-wrap img{
+width:45px;
+height:45px;
 border-radius:12px;
-background:linear-gradient(45deg,var(--cyan),var(--purple));
+}
+
+.logo-wrap b{
+font-size:28px;
+font-weight:700;
+}
+
+#bar a{
 color:white;
-font-weight:600;
-cursor:pointer;
-transition:.2s;
+text-decoration:none;
+opacity:.75;
+transition:.25s;
+font-size:15px;
 }
 
-.top-btn:hover{
-transform:translateY(-2px);
+#bar a:hover{
+opacity:1;
+color:var(--primary);
 }
 
-.panel-title{
-font-family:Orbitron;
-margin:20px 0 15px;
-font-size:18px;
-letter-spacing:2px;
+/* HERO */
+.hero{
+padding:80px 0;
+text-align:center;
 }
 
-.tool-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
+.hero h1{
+font-size:clamp(3rem,8vw,5rem);
+line-height:1.1;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.hero span{
+background:linear-gradient(45deg,#7db8ff,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero h2{
+font-size:1.4rem;
+font-weight:400;
+opacity:.9;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:800px;
+margin:auto;
+opacity:.7;
+font-size:1.05rem;
+}
+
+/* BUTTON */
+.btn-main{
+display:inline-flex;
+align-items:center;
+justify-content:center;
 gap:10px;
-}
-
-.tool-btn{
-height:58px;
+margin-top:35px;
+padding:15px 40px;
+font-size:1rem;
+font-weight:600;
+border-radius:60px;
 border:none;
-border-radius:15px;
-background:rgba(255,255,255,.08);
-color:white;
-font-size:18px;
 cursor:pointer;
-transition:.2s;
+color:white;
+background:linear-gradient(45deg,var(--primary),#6d3dff);
+transition:.35s;
+box-shadow:0 10px 30px rgba(52,130,246,.3);
 }
 
-.tool-btn:hover{
-box-shadow:0 0 15px var(--cyan);
-transform:translateY(-3px);
+.btn-main:hover{
+transform:translateY(-3px) scale(1.02);
+box-shadow:0 15px 40px rgba(52,130,246,.5);
 }
 
-.control-group{
+/* CONTENT SECTIONS */
+.pair{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+margin:120px 0;
+}
+
+.pair.reverse{
+direction:rtl;
+}
+
+.pair.reverse div{
+direction:ltr;
+}
+
+.pair img,
+.pair video{
+width:100%;
+border-radius:24px;
+box-shadow:0 25px 60px rgba(0,0,0,.5);
+background:#111;
+}
+
+.glass{
+background:var(--glass);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+padding:35px;
+border-radius:24px;
+}
+
+.pair h2{
+font-size:2rem;
 margin-bottom:15px;
 }
 
-.control-group label{
-display:block;
-margin-bottom:5px;
-font-size:13px;
+.pair p{
+opacity:.72;
+margin-bottom:30px;
 }
 
-.control-group input,
-.control-group select{
-width:100%;
-padding:10px;
-border:none;
-border-radius:10px;
-background:rgba(255,255,255,.08);
-color:white;
+/* FEATURES */
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin:100px 0;
 }
 
-.layer{
-padding:10px;
-background:rgba(255,255,255,.08);
-border-radius:12px;
-margin-bottom:8px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-cursor:pointer;
-font-size:13px;
+.feature{
+padding:30px;
+border-radius:24px;
+background:var(--glass);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+transition:.3s;
 }
 
-.layer button{
-background:none;
-border:none;
-color:white;
-cursor:pointer;
+.feature:hover{
+transform:translateY(-5px);
 }
 
-.toast{
-position:fixed;
-bottom:30px;
-right:30px;
-padding:14px 20px;
-background:linear-gradient(45deg,var(--cyan),var(--purple));
-border-radius:15px;
-z-index:99999;
-animation:fade .3s ease;
+.feature h3{
+margin-bottom:15px;
+font-size:1.2rem;
 }
 
-@keyframes fade{
+/* FOOTER */
+footer{
+margin-top:100px;
+padding:40px 20px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.08);
+opacity:.65;
+font-size:.9rem;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
 from{
 opacity:0;
 transform:translateY(20px);
 }
 to{
 opacity:1;
-transform:translateY(0);
+transform:none;
 }
 }
 
-.guide{
-position:absolute;
-background:rgba(0,229,255,.4);
-pointer-events:none;
-z-index:999;
+/* MOBILE */
+@media(max-width:900px){
+
+.pair{
+grid-template-columns:1fr;
+text-align:center;
 }
 
-#minimap{
-position:absolute;
-bottom:20px;
-right:20px;
-width:220px;
-height:120px;
-border:1px solid rgba(255,255,255,.2);
-background:#111;
-border-radius:12px;
-z-index:50;
+.pair.reverse{
+direction:ltr;
 }
-function addFrame(){
-const frame = new fabric.Rect({
-left:200,
-top:200,
-width:400,
-height:300,
-fill:"transparent",
-stroke:"#00e5ff",
-strokeDashArray:[5,5],
-selectable:true
-});
 
-canvas.add(frame);
+.hero{
+padding:50px 0;
 }
+
+.hero h1{
+font-size:3rem;
+}
+
+#bar{
+justify-content:center;
+}
+
+.logo-wrap{
+width:100%;
+justify-content:center;
+margin-right:0;
+}
+
+}
+
 </style>
 </head>
+
 <body>
 
-<div class="topbar">
-    <button class="top-btn" onclick="setPreset('instagram')">IG</button>
-<button class="top-btn" onclick="setPreset('story')">Story</button>
-<button class="top-btn" onclick="setPreset('a4')">A4</button>
-<button class="top-btn" onclick="setPreset('poster')">Poster</button>
+<div id="cap">
 
-<button class="top-btn" onclick="exportPNG()">PNG</button>
-<button class="top-btn" onclick="exportJPG()">JPG</button>
-<button class="top-btn" onclick="exportSVG()">SVG</button>
-<button class="top-btn" onclick="exportPDF()">PDF</button>
-<button class="top-btn" onclick="saveProject()">Save</button>
-<button class="top-btn" onclick="loadProject()">Load</button>
-<button class="top-btn" onclick="undo()">Undo</button>
-<button class="top-btn" onclick="redo()">Redo</button>
+<!-- NAVBAR -->
+<nav id="bar">
 
+<div class="logo-wrap">
+<img src="promo/icon512.png" alt="HB Graphics Logo">
+<b>HB Graphics</b>
 </div>
 
-<div class="editor">
+<a href="/learn">Learn</a>
+<a href="/tuts">Tutorials</a>
+<a href="/templates">Templates</a>
+<a href="/api">API</a>
 
-<div class="sidebar">
+</nav>
 
-<h2 class="panel-title">HB GRAPHICS</h2>
+<!-- HERO -->
+<section class="hero">
 
-<div class="tool-grid">
+<h1>
+Create Stunning Designs <br>
+<span>Directly In Your Browser</span>
+</h1>
 
-<!-- BASIC -->
-<button class="tool-btn" onclick="addText()"><i class="fa fa-font"></i></button>
-<button class="tool-btn" onclick="addRectangle()"><i class="fa fa-square"></i></button>
-<button class="tool-btn" onclick="addCircle()"><i class="fa fa-circle"></i></button>
-<button class="tool-btn" onclick="addPolygon()"><i class="fa fa-draw-polygon"></i></button>
+<h2>Professional Online Design Software</h2>
 
-<!-- DRAW -->
-<button class="tool-btn" onclick="enableBrush()"><i class="fa fa-paintbrush"></i></button>
-<button class="tool-btn" onclick="enableEraser()"><i class="fa fa-eraser"></i></button>
-<button class="tool-btn" onclick="enableSpray()"><i class="fa fa-spray-can"></i></button>
-<button class="tool-btn" onclick="enablePencil()"><i class="fa fa-pencil"></i></button>
+<p>
+Edit photos, create graphics, design social media posts,
+and build stunning visuals with powerful browser-based tools.
+Fast, modern, and completely online.
+</p>
 
-<!-- VECTOR -->
-<button class="tool-btn" onclick="enablePenTool()"><i class="fa fa-pen-nib"></i></button>
-<button class="tool-btn" onclick="addStar()"><i class="fa fa-star"></i></button>
-<button class="tool-btn" onclick="groupObjects()"><i class="fa fa-object-group"></i></button>
-<button class="tool-btn" onclick="ungroupObjects()"><i class="fa fa-object-ungroup"></i></button>
-
-<!-- IMAGE -->
-<button class="tool-btn" onclick="uploadImage()"><i class="fa fa-image"></i></button>
-<button class="tool-btn" onclick="cropImage()"><i class="fa fa-crop"></i></button>
-<button class="tool-btn" onclick="removeBackground()"><i class="fa fa-cut"></i></button>
-<button class="tool-btn" onclick="cloneStamp()"><i class="fa fa-clone"></i></button>
-
-<!-- EFFECTS -->
-<button class="tool-btn" onclick="applyShadow()"><i class="fa fa-cloud"></i></button>
-<button class="tool-btn" onclick="blurObject()"><i class="fa fa-droplet"></i></button>
-<button class="tool-btn" onclick="addGradient()"><i class="fa fa-fill-drip"></i></button>
-<button class="tool-btn" onclick="applyGlow()"><i class="fa fa-sun"></i></button>
-
-<!-- LAYER -->
-<button class="tool-btn" onclick="bringForward()"><i class="fa fa-layer-group"></i></button>
-<button class="tool-btn" onclick="sendBackward()"><i class="fa fa-layer-group"></i></button>
-<button class="tool-btn" onclick="lockObject()"><i class="fa fa-lock"></i></button>
-<button class="tool-btn" onclick="duplicateObject()"><i class="fa fa-clone"></i></button>
-
-<!-- VIEW -->
-<button class="tool-btn" onclick="togglePanMode()"><i class="fa fa-hand"></i></button>
-<button class="tool-btn" onclick="toggleGrid()"><i class="fa fa-border-all"></i></button>
-<button class="tool-btn" onclick="toggleRulers()"><i class="fa fa-ruler"></i></button>
-<button class="tool-btn" onclick="toggleSnap()"><i class="fa fa-magnet"></i></button>
-<button class="tool-btn" onclick="addFrame()">Frame</button>
-
-</div>
-
-<h2 class="panel-title">Typography</h2>
-
-<div class="control-group">
-<label>Font Size</label>
-<input type="range" id="fontSize" min="10" max="200" value="50">
-</div>
-
-<div class="control-group">
-<label>Fill</label>
-<input type="color" id="fillColor" value="#00e5ff">
-</div>
-
-<div class="control-group">
-<label>Stroke</label>
-<input type="color" id="strokeColor" value="#ffffff">
-</div>
-
-<div class="control-group">
-<label>Stroke Width</label>
-<input type="range" id="strokeWidth" min="0" max="20" value="0">
-</div>
-
-</div>
-
-<div class="canvas-area">
-
-<canvas id="canvas"></canvas>
-
-<canvas id="minimap"></canvas>
-
-</div>
-
-<div class="rightbar">
-
-<h2 class="panel-title">Layers</h2>
-
-<div id="layers"></div>
-
-<h2 class="panel-title">Properties</h2>
-<div class="control-group">
-<label>Width (px)</label>
-<input type="number" id="objWidth">
-</div>
-
-<div class="control-group">
-<label>Height (px)</label>
-<input type="number" id="objHeight">
-</div>
-
-<div class="control-group">
-<label>Opacity</label>
-<input type="range" id="opacity"
-min="0"
-max="1"
-step="0.1"
-value="1">
-</div>
-
-<div class="control-group">
-<label>Rotation</label>
-<input type="range"
-id="rotation"
-min="0"
-max="360"
-value="0">
-</div>
-
-<h2 class="panel-title">Filters</h2>
-
-<div class="tool-grid">
-
-<button class="tool-btn" onclick="grayscale()">
-<i class="fa fa-adjust"></i>
+<button class="btn-main" onclick="launchEditor()">
+Start Designing
 </button>
 
-<button class="tool-btn" onclick="sepiaFilter()">
-<i class="fa fa-camera-retro"></i>
-</button>
+</section>
 
-<button class="tool-btn" onclick="invertFilter()">
-<i class="fa fa-circle-notch"></i>
-</button>
+<!-- SECTION -->
+<section class="pair">
 
-<button class="tool-btn" onclick="pixelateFilter()">
-<i class="fa fa-th"></i>
-</button>
-
+<div>
+<img src="img/table.webp" alt="HB Graphics Workspace">
 </div>
-<button class="tool-btn" onclick="alignLeft()">
-<i class="fa fa-align-left"></i>
-</button>
 
-<button class="tool-btn" onclick="alignCenter()">
-<i class="fa fa-align-center"></i>
-</button>
+<div class="glass">
 
-<button class="tool-btn" onclick="alignRight()">
-<i class="fa fa-align-right"></i>
-</button>
-<h2 class="panel-title">AI Prompt</h2>
+<h2>Runs Fully On Your Device</h2>
 
-<input type="text"
-id="aiPrompt"
-placeholder="Describe artwork..."
-style="width:100%;padding:10px;border:none;border-radius:10px;background:rgba(255,255,255,.08);color:white;">
+<p>
+Your files stay private and secure.
+HB Graphics processes your work directly on your device
+using your browser's power.
+</p>
 
-<button class="top-btn"
-style="margin-top:10px;width:100%;"
-onclick="generateAI()">
-Generate AI
+<h2>Professional Editing Tools</h2>
+
+<p>
+Access advanced tools for photo editing,
+graphic design, typography,
+effects, layers, exports, and more.
+</p>
+
+<button class="btn-main" onclick="launchEditor()">
+Open Editor
 </button>
 
 </div>
 
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+
+<div class="feature">
+<h3>⚡ Fast Performance</h3>
+<p>Optimized rendering and smooth editing experience on desktop and mobile devices.</p>
 </div>
 
-<input type="file" id="imageUpload" hidden accept="image/*">
-<input type="file" id="svgUpload" hidden accept=".svg">
+<div class="feature">
+<h3>🎨 Creative Freedom</h3>
+<p>Create posters, thumbnails, social media posts, logos, and more.</p>
+</div>
+
+<div class="feature">
+<h3>☁ No Installation</h3>
+<p>Use directly in your browser with no downloads or complicated setup.</p>
+</div>
+
+<div class="feature">
+<h3>🔒 Private Editing</h3>
+<p>Your projects remain on your device for better privacy and security.</p>
+</div>
+
+</section>
+
+<footer>
+
+© 2026 HB Graphics — Professional Online Design Software
+
+</footer>
+
+</div>
 
 <script>
 
-const canvas = new fabric.Canvas('canvas',{
-preserveObjectStacking:true,
-backgroundColor:'#fff',
-selection:true,
-renderOnAddRemove:false
-});
+/* =========================
+LOCAL STORAGE
+========================= */
 
-function setWorkspace(w, h) {
-    workspace.width = w;
-    workspace.height = h;
+const storageKey = "_hbgraphics";
 
-    canvas.setWidth(w);
-    canvas.setHeight(h);
+let settings = {};
 
-    canvas.renderAll();
+try{
+settings = JSON.parse(localStorage.getItem(storageKey)) || {};
+}catch(e){
+settings = {};
 }
 
-// default
-setWorkspace(1600, 900);
-const minimap = new fabric.StaticCanvas('minimap');
-let workspace = {
-    width: 1600,
-    height: 900,
-    unit: "px"
-};
-let undoStack = [];
-let redoStack = [];
-let isPanning = false;
-let gridVisible = false;
+/* =========================
+LAUNCH EDITOR
+========================= */
 
-function toast(msg){
+function launchEditor(){
 
-const div = document.createElement('div');
-
-div.className = 'toast';
-
-div.innerText = msg;
-
-document.body.appendChild(div);
+document.getElementById("cap").style.opacity = "0";
 
 setTimeout(()=>{
-div.remove();
-},2000);
 
-}
-
-function saveHistory(){
-
-redoStack=[];
-
-undoStack.push(
-JSON.stringify(canvas.toDatalessJSON())
-);
-
-if(undoStack.length>50){
-undoStack.shift();
-}
-
-}
-
-let historyTimer;
-
-function queueHistory(){
-
-clearTimeout(historyTimer);
-
-historyTimer = setTimeout(()=>{
-saveHistory();
-},300);
-
-}
-
-canvas.on('object:added',queueHistory);
-canvas.on('object:modified',queueHistory);
-canvas.on('object:removed',queueHistory);
-
-function undo(){
-
-if(undoStack.length<2) return;
-
-redoStack.push(undoStack.pop());
-
-const state = undoStack[undoStack.length-1];
-
-canvas.loadFromJSON(state,()=>{
-
-canvas.renderAll();
-updateLayers();
-
-});
-
-}
-
-function redo(){
-
-if(!redoStack.length) return;
-
-const state = redoStack.pop();
-
-undoStack.push(state);
-
-canvas.loadFromJSON(state,()=>{
-
-canvas.renderAll();
-updateLayers();
-
-});
-
-}
-
-function addText(){
-
-const text = new fabric.IText('HB GRAPHICS',{
-left:200,
-top:200,
-fontSize:50,
-fill:'#00e5ff',
-fontFamily:'Orbitron'
-});
-
-canvas.add(text);
-
-canvas.setActiveObject(text);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-}
-
-function addRectangle(){
-
-const rect = new fabric.Rect({
-left:200,
-top:200,
-width:250,
-height:150,
-rx:20,
-ry:20,
-fill:'#7b00ff'
-});
-
-canvas.add(rect);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-}
-
-function addCircle(){
-
-const circle = new fabric.Circle({
-left:250,
-top:250,
-radius:80,
-fill:'#ff00c8'
-});
-
-canvas.add(circle);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-}
-
-function addPolygon(){
-
-const poly = new fabric.Polygon([
-{x:100,y:0},
-{x:200,y:80},
-{x:160,y:180},
-{x:40,y:180},
-{x:0,y:80}
-],{
-left:300,
-top:250,
-fill:'#00e5ff'
-});
-
-canvas.add(poly);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-}
-
-function enableBrush(){
-
-canvas.isDrawingMode=!canvas.isDrawingMode;
-
-canvas.freeDrawingBrush =
-new fabric.PencilBrush(canvas);
-
-canvas.freeDrawingBrush.width = 5;
-
-canvas.freeDrawingBrush.color = '#00e5ff';
-
-toast('Brush Mode');
-
-}
-
-function duplicateObject(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-obj.clone(clone=>{
-
-clone.set({
-left:obj.left+20,
-top:obj.top+20
-});
-
-canvas.add(clone);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-});
-
-}
-
-function deleteObject(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-canvas.remove(obj);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-}
-
-}
-
-function addGradient(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-obj.set('fill',new fabric.Gradient({
-
-type:'linear',
-
-coords:{
-x1:0,
-y1:0,
-x2:obj.width,
-y2:obj.height
-},
-
-colorStops:[
-{offset:0,color:'#00e5ff'},
-{offset:1,color:'#7b00ff'}
-]
-
-}));
-
-canvas.requestRenderAll();
-
-}
-
-function updateLayers(){
-
-const box = document.getElementById('layers');
-
-box.innerHTML='';
-
-canvas.getObjects().forEach((obj,index)=>{
-
-const div = document.createElement('div');
-
-div.className='layer';
-
-div.innerHTML = `
-<span>${obj.type}</span>
-
-<div>
-
-<button onclick="bringLayerForward(${index})">
-⬆
-</button>
-
-<button onclick="sendLayerBackward(${index})">
-⬇
-</button>
-
-<button onclick="toggleVisibility(${index})">
-👁
-</button>
-
-<button onclick="removeLayer(${index})">
-✖
-</button>
-
-</div>
-`;
-div.onclick=()=>{
-
-canvas.setActiveObject(obj);
-
-canvas.renderAll();
-
-};
-
-box.appendChild(div);
-
-});
-
-}
-
-function toggleVisibility(index){
-
-const obj = canvas.getObjects()[index];
-
-obj.visible = !obj.visible;
-
-canvas.requestRenderAll();
-
-}
-
-function removeLayer(index){
-
-const obj = canvas.getObjects()[index];
-
-canvas.remove(obj);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-}
-
-function uploadImage(){
-
-document.getElementById('imageUpload').click();
-
-}
-
-document.getElementById('imageUpload')
-.addEventListener('change',function(e){
-
-const file = e.target.files[0];
-
-const reader = new FileReader();
-
-reader.onload = function(f){
-
-fabric.Image.fromURL(f.target.result,img=>{
-
-img.scaleToWidth(400);
-
-canvas.add(img);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-});
-
-};
-
-reader.readAsDataURL(file);
-
-});
-
-function uploadSVG(){
-
-document.getElementById('svgUpload').click();
-
-}
-
-document.getElementById('svgUpload')
-.addEventListener('change',function(e){
-
-const file = e.target.files[0];
-
-const reader = new FileReader();
-
-reader.onload = function(f){
-
-fabric.loadSVGFromString(
-f.target.result,
-
-(objects,options)=>{
-
-const obj = fabric.util.groupSVGElements(
-objects,
-options
-);
-
-canvas.add(obj);
-
-canvas.requestRenderAll();
-
-updateLayers();
-
-});
-
-};
-
-reader.readAsText(file);
-
-});
-
-function exportPNG(){
-
-const link = document.createElement('a');
-
-link.download='hbgraphics.png';
-
-link.href = canvas.toDataURL({
-format:'png',
-multiplier:2
-});
-
-link.click();
-
-}
-
-function exportJPG(){
-
-const link = document.createElement('a');
-
-link.download='hbgraphics.jpg';
-
-link.href = canvas.toDataURL({
-format:'jpeg',
-multiplier:2
-});
-
-link.click();
-
-}
-
-function exportSVG(){
-
-const svg = canvas.toSVG();
-
-const blob = new Blob([svg],{
-type:'image/svg+xml'
-});
-
-const link = document.createElement('a');
-
-link.href = URL.createObjectURL(blob);
-
-link.download='hbgraphics.svg';
-
-link.click();
-
-}
-
-async function exportPDF(){
-
-const { jsPDF } = window.jspdf;
-
-const pdf = new jsPDF(
-'landscape',
-'px',
-[canvas.width,canvas.height]
-);
-
-const img = canvas.toDataURL({
-format:'png'
-});
-
-pdf.addImage(
-img,
-'PNG',
-0,
-0,
-canvas.width,
-canvas.height
-);
-
-pdf.save('hbgraphics.pdf');
-
-}
-
-function saveProject(){
+settings.started = true;
 
 localStorage.setItem(
-'hb_project',
-JSON.stringify(canvas.toJSON())
+storageKey,
+JSON.stringify(settings)
 );
 
-toast('Project Saved');
+/* LOAD FILES */
+loadFile("style/all09.css","css");
+loadFile("code/ext/ext1777889088.js","js");
+loadFile("code/pp/pp1777757958.js","js");
 
-}
-
-function loadProject(){
-
-const data = localStorage.getItem('hb_project');
-
-if(!data) return;
-
-canvas.loadFromJSON(data,()=>{
-
-canvas.renderAll();
-
-updateLayers();
-
-toast('Project Loaded');
-
-});
-
-}
-
-function generateAI(){
-
-const prompt =
-document.getElementById('aiPrompt').value;
-
-toast('AI Concept: '+prompt);
-
-}
-
-document.getElementById('fillColor')
-.addEventListener('input',function(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-obj.set('fill',this.value);
-
-canvas.requestRenderAll();
-
-}
-
-});
-
-document.getElementById('strokeColor')
-.addEventListener('input',function(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-obj.set('stroke',this.value);
-
-canvas.requestRenderAll();
-
-}
-
-});
-
-document.getElementById('strokeWidth')
-.addEventListener('input',function(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-obj.set('strokeWidth',
-parseInt(this.value));
-
-canvas.requestRenderAll();
-
-}
-
-});
-
-document.getElementById('opacity')
-.addEventListener('input',function(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-obj.set('opacity',
-parseFloat(this.value));
-
-canvas.requestRenderAll();
-
-}
-
-});
-
-document.getElementById('rotation')
-.addEventListener('input',function(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-obj.set('angle',
-parseInt(this.value));
-
-canvas.requestRenderAll();
-
-}
-
-});
-
-canvas.on('selection:created',syncControls);
-
-canvas.on('selection:updated',syncControls);
-
-function syncControls(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-document.getElementById('opacity').value =
-obj.opacity || 1;
-
-document.getElementById('rotation').value =
-obj.angle || 0;
-
-}
-
-canvas.on('mouse:wheel',function(opt){
-
-const delta = opt.e.deltaY;
-
-let zoom = canvas.getZoom();
-
-zoom *= 0.999 ** delta;
-
-if(zoom > 5) zoom = 5;
-
-if(zoom < 0.2) zoom = 0.2;
-
-canvas.zoomToPoint({
-x:opt.e.offsetX,
-y:opt.e.offsetY
-},zoom);
-
-opt.e.preventDefault();
-
-opt.e.stopPropagation();
-
-});
-
-function togglePanMode(){
-
-isPanning = !isPanning;
-
-toast(isPanning ? 'Pan Enabled' : 'Pan Disabled');
-
-}
-
-canvas.on('mouse:down',function(opt){
-
-if(isPanning){
-
-const evt = opt.e;
-
-this.isDragging = true;
-
-this.selection = false;
-
-this.lastPosX = evt.clientX;
-
-this.lastPosY = evt.clientY;
-
-}
-
-});
-
-canvas.on('mouse:move',function(opt){
-
-if(this.isDragging){
-
-const e = opt.e;
-
-const vpt = this.viewportTransform;
-
-vpt[4] += e.clientX - this.lastPosX;
-
-vpt[5] += e.clientY - this.lastPosY;
-
-this.requestRenderAll();
-
-this.lastPosX = e.clientX;
-
-this.lastPosY = e.clientY;
-
-}
-
-});
-
-canvas.on('mouse:up',function(){
-
-this.isDragging = false;
-
-this.selection = true;
-
-});
-
-function toggleGrid(){
-
-gridVisible = !gridVisible;
-
-canvas.backgroundColor =
-gridVisible
-? '#f5f5f5'
-: '#ffffff';
-
-canvas.renderAll();
-
-toast(
-gridVisible
-? 'Grid Enabled'
-: 'Grid Disabled'
-);
-
-}
-
-canvas.on('object:moving',e=>{
-
-const obj = e.target;
-
-canvas.getObjects().forEach(other=>{
-
-if(other===obj) return;
-
-if(
-snapEnabled &&
-Math.abs(obj.left-other.left)<10
-){
-obj.left = other.left;
-}
-
-if(Math.abs(obj.top-other.top)<10){
-obj.top = other.top;
-}
-
-});
-
-});
-
-document.addEventListener('keydown',e=>{
-
-if(e.key==='Delete'){
-
-deleteObject();
-
-}
-
-if(e.ctrlKey && e.key==='d'){
-
-e.preventDefault();
-
-duplicateObject();
-
-}
-
-if(e.ctrlKey && e.key==='z'){
-
-e.preventDefault();
-
-undo();
-
-}
-
-if(e.ctrlKey && e.key==='y'){
-
-e.preventDefault();
-
-redo();
-
-}
-
-});
-
-function updateMinimap(){
-
-minimap.clear();
-
-canvas.getObjects().forEach(obj=>{
-
-obj.clone(clone=>{
-
-clone.scaleX *= 0.1;
-clone.scaleY *= 0.1;
-
-clone.left *= 0.1;
-clone.top *= 0.1;
-
-minimap.add(clone);
-
-});
-
-});
-
-minimap.renderAll();
-
-}
-
-setInterval(updateMinimap,1000);
-
-setInterval(()=>{
-
-localStorage.setItem(
-'hb_autosave',
-JSON.stringify(canvas.toJSON())
-);
-
-},10000);
-
-saveHistory();
-
-updateLayers();
-
-canvas.requestRenderAll();
-
-toast('HB Graphics AI Studio Pro V3 Ready');
-
-function enableEraser(){
-
-canvas.isDrawingMode = true;
-
-canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
-
-canvas.freeDrawingBrush.color = "#ffffff";
-
-canvas.freeDrawingBrush.width = 30;
-
-toast("Eraser Enabled");
-
-}
-function enableSpray(){
-
-canvas.isDrawingMode = true;
-
-canvas.freeDrawingBrush = new fabric.SprayBrush(canvas);
-
-canvas.freeDrawingBrush.width = 20;
-
-canvas.freeDrawingBrush.color = "#00e5ff";
-
-toast("Spray Tool");
-
-}
-function enablePencil(){
-
-canvas.isDrawingMode = true;
-
-canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
-
-canvas.freeDrawingBrush.width = 2;
-
-canvas.freeDrawingBrush.color = "#000";
-
-toast("Pencil Tool");
-
-}
-function blurObject(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-obj.filters = [
-new fabric.Image.filters.Blur({
-blur:0.5
-})
-];
-
-obj.applyFilters();
-
-canvas.renderAll();
-
-toast("Blur Applied");
-
-}
-function blurObject(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-obj.filters = [
-new fabric.Image.filters.Blur({
-blur:0.5
-})
-];
-
-obj.applyFilters();
-
-canvas.renderAll();
-
-toast("Blur Applied");
-
-}
-function applyShadow(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-obj.set('shadow',{
-color:'rgba(0,0,0,0.5)',
-blur:20,
-offsetX:10,
-offsetY:10
-});
-
-canvas.renderAll();
-
-toast("Shadow Added");
-
-}
-
-function applyGlow(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-obj.set('shadow',{
-color:'#00e5ff',
-blur:40
-});
-
-canvas.renderAll();
-
-toast("Glow Effect");
-
-}
-function addStar(){
-
-const star = new fabric.Polygon([
-{x:100,y:0},
-{x:120,y:70},
-{x:190,y:70},
-{x:135,y:115},
-{x:155,y:185},
-{x:100,y:145},
-{x:45,y:185},
-{x:65,y:115},
-{x:10,y:70},
-{x:80,y:70}
-],{
-left:300,
-top:300,
-fill:'#ffcc00'
-});
-
-canvas.add(star);
-
-canvas.renderAll();
-
-}
-let penPoints = [];
-
-function enablePenTool(){
-
-canvas.off('mouse:down');
-
-canvas.on('mouse:down',function(opt){
-
-const p = canvas.getPointer(opt.e);
-
-penPoints.push({
-x:p.x,
-y:p.y
-});
-
-if(penPoints.length > 1){
-
-const pathData = `M ${penPoints[0].x} ${penPoints[0].y}
-L ${penPoints[1].x} ${penPoints[1].y}`;
-
-const path = new fabric.Path(pathData,{
-stroke:'#00e5ff',
-fill:'',
-strokeWidth:2
-});
-
-canvas.add(path);
-
-penPoints=[];
-
-}
-
-});
-
-toast("Pen Tool Enabled");
-
-}
-function groupObjects(){
-
-if(!canvas.getActiveObject()) return;
-
-if(canvas.getActiveObject().type !== 'activeSelection') return;
-
-canvas.getActiveObject().toGroup();
+document.getElementById("cap").remove();
 
-canvas.renderAll();
+},400);
 
 }
-function ungroupObjects(){
 
-const obj = canvas.getActiveObject();
+/* =========================
+LOAD FILES
+========================= */
 
-if(obj.type === 'group'){
+function loadFile(path,type){
 
-obj.toActiveSelection();
+let el;
 
-canvas.renderAll();
+if(type === "css"){
 
-}
-
-}
-function bringForward(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-canvas.bringForward(obj);
-
-canvas.renderAll();
-
-}
-
-}
-function sendBackward(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-canvas.sendBackwards(obj);
-
-canvas.renderAll();
-
-}
-
-}
-function lockObject(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-obj.selectable = false;
-
-obj.evented = false;
-
-canvas.discardActiveObject();
-
-canvas.renderAll();
-
-toast("Layer Locked");
-
-}
-function cropImage(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj || obj.type !== 'image') return;
-
-obj.clipPath = new fabric.Rect({
-width:200,
-height:200,
-originX:'center',
-originY:'center'
-});
-
-canvas.renderAll();
-
-toast("Image Cropped");
-
-}
-canvas.on('object:moving', function(e){
-
-const obj = e.target;
-
-canvas.getObjects().forEach(function(other){
-
-if(other === obj) return;
-
-if(Math.abs(obj.left - other.left) < 5){
-
-obj.left = other.left;
-
-}
-
-if(Math.abs(obj.top - other.top) < 5){
-
-obj.top = other.top;
-
-}
-
-});
-
-});
-document.addEventListener('keydown',e=>{
-
-if(e.key==='Delete'){
-deleteObject();
-}
-
-if(e.ctrlKey && e.key==='d'){
-e.preventDefault();
-duplicateObject();
-}
-
-if(e.ctrlKey && e.key==='g'){
-e.preventDefault();
-groupObjects();
-}
-
-if(e.ctrlKey && e.key==='u'){
-e.preventDefault();
-ungroupObjects();
-}
-
-if(e.ctrlKey && e.key==='l'){
-e.preventDefault();
-lockObject();
-}
-
-if(e.ctrlKey && e.key==='z'){
-e.preventDefault();
-undo();
-}
-
-if(e.ctrlKey && e.key==='y'){
-e.preventDefault();
-redo();
-}
-
-});
-async function generateAI(){
-
-const prompt =
-document.getElementById('aiPrompt').value;
-
-const url =
-`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`;
-
-fabric.Image.fromURL(url,function(img){
-
-img.scaleToWidth(500);
-
-canvas.add(img);
-
-canvas.renderAll();
-
-toast("AI Artwork Generated");
-
-},{
-crossOrigin:'anonymous'
-});
-
-}
-async function generateAI(){
-
-const prompt =
-document.getElementById('aiPrompt').value;
-
-const url =
-`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`;
-
-fabric.Image.fromURL(url,function(img){
-
-img.scaleToWidth(500);
-
-canvas.add(img);
-
-canvas.renderAll();
-
-toast("AI Artwork Generated");
-
-},{
-crossOrigin:'anonymous'
-});
-
-}
-function grayscale(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj || obj.type !== 'image') return;
-
-obj.filters.push(
-new fabric.Image.filters.Grayscale()
-);
-
-obj.applyFilters();
-
-canvas.renderAll();
-
-}
-let snapEnabled = true;
-
-function toggleSnap(){
-
-snapEnabled = !snapEnabled;
-
-toast(
-snapEnabled
-? "Snap Enabled"
-: "Snap Disabled"
-);
-
-}
-function toggleRulers(){
-
-const existing =
-document.getElementById('ruler-top');
-
-if(existing){
-
-existing.remove();
-
-document.getElementById('ruler-left').remove();
-
-toast("Rulers Hidden");
-
-return;
-
-}
-
-const topRuler = document.createElement('div');
-
-topRuler.id = 'ruler-top';
-
-topRuler.style = `
-position:absolute;
-top:0;
-left:0;
-width:100%;
-height:20px;
-background:#111;
-z-index:999;
-`;
-
-const leftRuler = document.createElement('div');
-
-leftRuler.id = 'ruler-left';
-
-leftRuler.style = `
-position:absolute;
-top:0;
-left:0;
-width:20px;
-height:100%;
-background:#111;
-z-index:999;
-`;
-
-document.querySelector('.canvas-area')
-.appendChild(topRuler);
-
-document.querySelector('.canvas-area')
-.appendChild(leftRuler);
-
-toast("Rulers Enabled");
-
-}
-function removeBackground(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj || obj.type !== 'image'){
-
-toast("Select image first");
-
-return;
-
-}
+el = document.createElement("link");
+el.rel = "stylesheet";
+el.href = path;
 
-obj.filters.push(
-new fabric.Image.filters.RemoveColor({
-color:'#ffffff',
-distance:0.2
-})
-);
+}else{
 
-obj.applyFilters();
+el = document.createElement("script");
+el.src = path;
+el.defer = true;
 
-canvas.renderAll();
-
-toast("Background Removed");
-
-}
-function cloneStamp(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj) return;
-
-obj.clone(clone=>{
-
-clone.set({
-left:obj.left + 30,
-top:obj.top + 30,
-opacity:0.8
-});
-
-canvas.add(clone);
-
-canvas.renderAll();
-
-toast("Clone Stamp");
-
-});
-
-}
-
-function sepiaFilter(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj || obj.type !== 'image') return;
-
-obj.filters.push(
-new fabric.Image.filters.Sepia()
-);
-
-obj.applyFilters();
-
-canvas.renderAll();
-
-}
-function invertFilter(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj || obj.type !== 'image') return;
-
-obj.filters.push(
-new fabric.Image.filters.Invert()
-);
-
-obj.applyFilters();
-
-canvas.renderAll();
-
-}
-function pixelateFilter(){
-
-const obj = canvas.getActiveObject();
-
-if(!obj || obj.type !== 'image') return;
-
-obj.filters.push(
-new fabric.Image.filters.Pixelate({
-blocksize:8
-})
-);
-
-obj.applyFilters();
-
-canvas.renderAll();
-
-}
-
-function bringLayerForward(index){
-
-const obj = canvas.getObjects()[index];
-
-canvas.bringForward(obj);
-
-canvas.renderAll();
-
-updateLayers();
-
-}
-function sendLayerBackward(index){
-
-const obj = canvas.getObjects()[index];
-
-canvas.sendBackwards(obj);
-
-canvas.renderAll();
-
-updateLayers();
-
-}
-function toggleGrid(){
-
-gridVisible = !gridVisible;
-
-const gridSize = 50;
-
-canvas.getObjects('line')
-.forEach(obj=>{
-
-if(obj.gridLine){
-canvas.remove(obj);
-}
-
-});
-
-if(gridVisible){
-
-for(let i=0;i<canvas.width/gridSize;i++){
-
-const vertical = new fabric.Line(
-[i*gridSize,0,i*gridSize,canvas.height],
-{
-stroke:'#ddd',
-selectable:false,
-evented:false
-}
-);
-
-vertical.gridLine = true;
-
-canvas.add(vertical);
-
-}
-
-for(let i=0;i<canvas.height/gridSize;i++){
-
-const horizontal = new fabric.Line(
-[0,i*gridSize,canvas.width,i*gridSize],
-{
-stroke:'#ddd',
-selectable:false,
-evented:false
-}
-);
-
-horizontal.gridLine = true;
-
-canvas.add(horizontal);
-
-}
-
-}
-
-canvas.renderAll();
-
-toast(
-gridVisible
-? "Grid Enabled"
-: "Grid Disabled"
-);
-
-}
-function alignLeft(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-obj.left = 0;
-
-canvas.renderAll();
-
-}
-
-}
-function alignCenter(){
-
-const obj = canvas.getActiveObject();
-
-if(obj){
-
-obj.left =
-(canvas.width/2) - (obj.width/2);
-
-canvas.renderAll();
-
-}
-
 }
-function alignRight(){
 
-const obj = canvas.getActiveObject();
+document.head.appendChild(el);
 
-if(obj){
-
-obj.left =
-canvas.width - obj.width;
-
-canvas.renderAll();
-
-}
-
-}
-document.getElementById("objWidth").addEventListener("input", function () {
-    const obj = canvas.getActiveObject();
-    if (!obj) return;
-
-    obj.scaleX = 1;
-    obj.set("width", parseInt(this.value));
-    obj.setCoords();
-    canvas.renderAll();
-});
-
-document.getElementById("objHeight").addEventListener("input", function () {
-    const obj = canvas.getActiveObject();
-    if (!obj) return;
-
-    obj.scaleY = 1;
-    obj.set("height", parseInt(this.value));
-    obj.setCoords();
-    canvas.renderAll();
-});
-function syncControls(){
-    const obj = canvas.getActiveObject();
-    if(!obj) return;
-
-    document.getElementById('opacity').value = obj.opacity || 1;
-    document.getElementById('rotation').value = obj.angle || 0;
-
-    // 🟢 LIVE SIZE DISPLAY
-    document.getElementById("objWidth").value = Math.round(obj.getScaledWidth());
-    document.getElementById("objHeight").value = Math.round(obj.getScaledHeight());
-}
-canvas.on("object:scaling", function (e) {
-    const obj = e.target;
-
-    document.getElementById("objWidth").value = Math.round(obj.getScaledWidth());
-    document.getElementById("objHeight").value = Math.round(obj.getScaledHeight());
-});
-function setPreset(type){
-
-if(type === "instagram"){
-setWorkspace(1080,1080);
-}
-
-if(type === "story"){
-setWorkspace(1080,1920);
-}
-
-if(type === "a4"){
-setWorkspace(1240,1754);
-}
-
-if(type === "poster"){
-setWorkspace(1600,2400);
-}
-
-toast("Preset applied: " + type);
-}
-let guides = [];
-
-function clearGuides(){
-guides.forEach(g => canvas.remove(g));
-guides = [];
-}
-canvas.on("object:moving", function(e){
-const obj = e.target;
-
-clearGuides();
-
-// CENTER VERTICAL
-if(Math.abs(obj.left - workspace.width/2) < 5){
-drawGuide(workspace.width/2, 0, workspace.width/2, workspace.height);
 }
 
-// CENTER HORIZONTAL
-if(Math.abs(obj.top - workspace.height/2) < 5){
-drawGuide(0, workspace.height/2, workspace.width, workspace.height/2);
-}
-});
-function drawGuide(x1, y1, x2, y2){
-
-const line = new fabric.Line([x1,y1,x2,y2],{
-stroke:"#00e5ff",
-strokeWidth:1,
-selectable:false,
-evented:false
-});
+/* =========================
+AUTO START
+========================= */
 
-canvas.add(line);
-guides.push(line);
+if(window.location.hash || settings.started){
+launchEditor();
 }
-document.getElementById("objWidth").addEventListener("input", function(){
-const obj = canvas.getActiveObject();
-if(!obj) return;
-
-let scale = this.value / obj.width;
-obj.scaleX = scale;
-canvas.renderAll();
-});
-
-document.getElementById("objHeight").addEventListener("input", function(){
-const obj = canvas.getActiveObject();
-if(!obj) return;
 
-let scale = this.value / obj.height;
-obj.scaleY = scale;
-canvas.renderAll();
-});
 </script>
 
 </body>
