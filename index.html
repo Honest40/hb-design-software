@@ -1,24 +1,30 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HB Graphics AI Studio Pro</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HB Graphics AI Studio Pro V3</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <style>
+
 :root{
+--bg:#050816;
+--panel:rgba(255,255,255,.06);
+--glass:rgba(255,255,255,.08);
 --cyan:#00e5ff;
 --purple:#7b00ff;
 --pink:#ff00c8;
---dark:#050816;
---panel:rgba(255,255,255,.05);
---glass:rgba(255,255,255,.08);
+--text:#ffffff;
 }
 
 *{
@@ -27,169 +33,144 @@ padding:0;
 box-sizing:border-box;
 }
 
-html,body{
-width:100%;
-height:100%;
-overflow:hidden;
-font-family:'Poppins',sans-serif;
-background:var(--dark);
-color:white;
-}
-
 body{
-background:
-radial-gradient(circle at top left,#101f44 0%,#050816 40%),
-radial-gradient(circle at bottom right,#2a0845 0%,transparent 35%),
-#050816;
+font-family:Poppins,sans-serif;
+background:var(--bg);
+overflow:hidden;
+color:white;
+height:100vh;
 }
 
 .editor{
 display:flex;
-width:100vw;
 height:100vh;
-overflow:hidden;
+width:100vw;
 }
 
-.toolbar{
-width:82px;
-min-width:82px;
-background:var(--panel);
-backdrop-filter:blur(18px);
-border-right:1px solid rgba(255,255,255,.08);
-display:flex;
-flex-direction:column;
-align-items:center;
-padding:10px;
-gap:10px;
-overflow-y:auto;
-}
-
-.tool-btn{
-width:56px;
-height:56px;
-border:none;
-border-radius:16px;
-background:var(--glass);
-color:white;
-font-size:19px;
-cursor:pointer;
-transition:.25s;
-}
-
-.tool-btn:hover{
-transform:translateY(-4px);
-box-shadow:0 0 15px var(--cyan);
-}
-
-.left-panel,
-.right-panel{
-background:var(--panel);
+.sidebar,
+.rightbar{
+width:300px;
+background:rgba(255,255,255,.05);
 backdrop-filter:blur(20px);
 padding:15px;
-overflow-y:auto;
+overflow:auto;
+z-index:5;
 }
 
-.left-panel{
-width:280px;
-min-width:280px;
-border-right:1px solid rgba(255,255,255,.08);
+.sidebar{
+border-right:1px solid rgba(255,255,255,.1);
 }
 
-.right-panel{
-width:320px;
-min-width:320px;
-border-left:1px solid rgba(255,255,255,.08);
-}
-
-.panel-title{
-font-family:'Orbitron';
-letter-spacing:2px;
-margin:14px 0;
-font-size:18px;
-}
-
-.control-group{
-margin-bottom:14px;
-}
-
-.control-group label{
-display:block;
-font-size:13px;
-margin-bottom:5px;
-opacity:.8;
-}
-
-.control-group input,
-.control-group select{
-width:100%;
-padding:11px;
-border:none;
-border-radius:12px;
-background:rgba(255,255,255,.08);
-color:white;
-outline:none;
-}
-
-.topbar{
-position:absolute;
-top:12px;
-left:50%;
-transform:translateX(-50%);
-background:rgba(255,255,255,.08);
-backdrop-filter:blur(18px);
-padding:10px;
-border-radius:18px;
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-z-index:1000;
-}
-
-.top-btn{
-padding:9px 13px;
-border:none;
-border-radius:10px;
-background:linear-gradient(45deg,var(--cyan),var(--purple));
-color:white;
-font-size:12px;
-font-weight:600;
-cursor:pointer;
+.rightbar{
+border-left:1px solid rgba(255,255,255,.1);
 }
 
 .canvas-area{
 flex:1;
 position:relative;
+overflow:hidden;
 display:flex;
 justify-content:center;
 align-items:center;
-padding:20px;
-overflow:hidden;
-}
 
-.canvas-wrapper{
-width:100%;
-height:100%;
-display:flex;
-justify-content:center;
-align-items:center;
-position:relative;
-overflow:hidden;
+background:
+radial-gradient(circle at top left,#10224e 0%,#050816 45%),
+radial-gradient(circle at bottom right,#2d004f 0%,transparent 35%),
+#050816;
 }
 
 canvas{
-border-radius:18px;
-box-shadow:0 0 40px rgba(0,0,0,.45);
-border:1px solid rgba(255,255,255,.08);
+border-radius:20px;
+box-shadow:0 0 60px rgba(0,0,0,.5);
+}
+
+.topbar{
+position:absolute;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:10px;
+padding:10px;
+border-radius:20px;
+background:rgba(255,255,255,.07);
+backdrop-filter:blur(15px);
+z-index:999;
+}
+
+.top-btn{
+padding:10px 15px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,var(--cyan),var(--purple));
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.2s;
+}
+
+.top-btn:hover{
+transform:translateY(-2px);
+}
+
+.panel-title{
+font-family:Orbitron;
+margin:20px 0 15px;
+font-size:18px;
+letter-spacing:2px;
+}
+
+.tool-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+.tool-btn{
+height:58px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.08);
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.2s;
+}
+
+.tool-btn:hover{
+box-shadow:0 0 15px var(--cyan);
+transform:translateY(-3px);
+}
+
+.control-group{
+margin-bottom:15px;
+}
+
+.control-group label{
+display:block;
+margin-bottom:5px;
+font-size:13px;
+}
+
+.control-group input,
+.control-group select{
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,.08);
+color:white;
 }
 
 .layer{
 padding:10px;
-background:rgba(255,255,255,.06);
+background:rgba(255,255,255,.08);
 border-radius:12px;
 margin-bottom:8px;
 display:flex;
 justify-content:space-between;
 align-items:center;
+cursor:pointer;
 font-size:13px;
 }
 
@@ -198,1186 +179,1853 @@ background:none;
 border:none;
 color:white;
 cursor:pointer;
-font-size:14px;
 }
 
-#pageList .page-item{
-padding:10px;
-background:rgba(255,255,255,.06);
-margin-bottom:8px;
-border-radius:10px;
-cursor:pointer;
-}
-
-@media(max-width:992px){
-.left-panel,.right-panel{
-display:none;
-}
-
-.toolbar{
+.toast{
 position:fixed;
-bottom:0;
-left:0;
-width:100%;
-height:80px;
-flex-direction:row;
-overflow-x:auto;
-overflow-y:hidden;
-z-index:9999;
+bottom:30px;
+right:30px;
+padding:14px 20px;
+background:linear-gradient(45deg,var(--cyan),var(--purple));
+border-radius:15px;
+z-index:99999;
+animation:fade .3s ease;
 }
 
-.canvas-area{
-padding-bottom:95px;
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
 }
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.guide{
+position:absolute;
+background:rgba(0,229,255,.4);
+pointer-events:none;
+z-index:999;
+}
+
+#minimap{
+position:absolute;
+bottom:20px;
+right:20px;
+width:220px;
+height:120px;
+border:1px solid rgba(255,255,255,.2);
+background:#111;
+border-radius:12px;
+z-index:50;
+}
+function addFrame(){
+const frame = new fabric.Rect({
+left:200,
+top:200,
+width:400,
+height:300,
+fill:"transparent",
+stroke:"#00e5ff",
+strokeDashArray:[5,5],
+selectable:true
+});
+
+canvas.add(frame);
 }
 </style>
-
 </head>
 <body>
 
 <div class="topbar">
+    <button class="top-btn" onclick="setPreset('instagram')">IG</button>
+<button class="top-btn" onclick="setPreset('story')">Story</button>
+<button class="top-btn" onclick="setPreset('a4')">A4</button>
+<button class="top-btn" onclick="setPreset('poster')">Poster</button>
+
 <button class="top-btn" onclick="exportPNG()">PNG</button>
 <button class="top-btn" onclick="exportJPG()">JPG</button>
 <button class="top-btn" onclick="exportSVG()">SVG</button>
 <button class="top-btn" onclick="exportPDF()">PDF</button>
 <button class="top-btn" onclick="saveProject()">Save</button>
 <button class="top-btn" onclick="loadProject()">Load</button>
-<button class="top-btn" onclick="newPage()">New Page</button>
 <button class="top-btn" onclick="undo()">Undo</button>
 <button class="top-btn" onclick="redo()">Redo</button>
-<button class="top-btn" onclick="toggleGrid()">Grid</button>
+
 </div>
 
 <div class="editor">
 
-<div class="toolbar">
-<button class="tool-btn" onclick="setMode('select')"><i class="fa fa-mouse-pointer"></i></button>
-<button class="tool-btn" onclick="enablePen()"><i class="fa fa-pen"></i></button>
-<button class="tool-btn" onclick="enableBezierPen()"><i class="fa fa-bezier-curve"></i></button>
-<button class="tool-btn" onclick="exitPen()"><i class="fa fa-xmark"></i></button>
+<div class="sidebar">
+
+<h2 class="panel-title">HB GRAPHICS</h2>
+
+<div class="tool-grid">
+
+<!-- BASIC -->
 <button class="tool-btn" onclick="addText()"><i class="fa fa-font"></i></button>
 <button class="tool-btn" onclick="addRectangle()"><i class="fa fa-square"></i></button>
 <button class="tool-btn" onclick="addCircle()"><i class="fa fa-circle"></i></button>
-<button class="tool-btn" onclick="addTriangle()"><i class="fa fa-play"></i></button>
-<button class="tool-btn" onclick="addLine()"><i class="fa fa-minus"></i></button>
-<button class="tool-btn" onclick="triggerUpload()"><i class="fa fa-image"></i></button>
-<button class="tool-btn" onclick="deleteSelected()"><i class="fa fa-trash"></i></button>
-<button class="tool-btn" onclick="duplicateLayer()"><i class="fa fa-copy"></i></button>
-<button class="tool-btn" onclick="addTriangle()"><i class="fa-solid fa-play"></i></button>
-<button class="tool-btn" onclick="addLine()"><i class="fa-solid fa-minus"></i></button>
-<button class="tool-btn" onclick="addPolygon()"><i class="fa-solid fa-draw-polygon"></i></button>
-<button class="tool-btn" onclick="flipHorizontal()"><i class="fa-solid fa-arrows-left-right"></i></button>
-<button class="tool-btn" onclick="flipVertical()"><i class="fa-solid fa-arrows-up-down"></i></button>
-<button class="tool-btn" onclick="groupObjects()"><i class="fa-solid fa-object-group"></i></button>
-<button class="tool-btn" onclick="ungroupObjects()"><i class="fa-solid fa-object-ungroup"></i></button>
-<button class="tool-btn" onclick="cloneStyle()"><i class="fa-solid fa-copy"></i></button>
-<button class="tool-btn" onclick="toggleGrid()"><i class="fa-solid fa-border-all"></i></button>
-<button class="tool-btn" onclick="resetZoom()"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+<button class="tool-btn" onclick="addPolygon()"><i class="fa fa-draw-polygon"></i></button>
+
+<!-- DRAW -->
+<button class="tool-btn" onclick="enableBrush()"><i class="fa fa-paintbrush"></i></button>
+<button class="tool-btn" onclick="enableEraser()"><i class="fa fa-eraser"></i></button>
+<button class="tool-btn" onclick="enableSpray()"><i class="fa fa-spray-can"></i></button>
+<button class="tool-btn" onclick="enablePencil()"><i class="fa fa-pencil"></i></button>
+
+<!-- VECTOR -->
+<button class="tool-btn" onclick="enablePenTool()"><i class="fa fa-pen-nib"></i></button>
+<button class="tool-btn" onclick="addStar()"><i class="fa fa-star"></i></button>
+<button class="tool-btn" onclick="groupObjects()"><i class="fa fa-object-group"></i></button>
+<button class="tool-btn" onclick="ungroupObjects()"><i class="fa fa-object-ungroup"></i></button>
+
+<!-- IMAGE -->
+<button class="tool-btn" onclick="uploadImage()"><i class="fa fa-image"></i></button>
+<button class="tool-btn" onclick="cropImage()"><i class="fa fa-crop"></i></button>
+<button class="tool-btn" onclick="removeBackground()"><i class="fa fa-cut"></i></button>
+<button class="tool-btn" onclick="cloneStamp()"><i class="fa fa-clone"></i></button>
+
+<!-- EFFECTS -->
+<button class="tool-btn" onclick="applyShadow()"><i class="fa fa-cloud"></i></button>
+<button class="tool-btn" onclick="blurObject()"><i class="fa fa-droplet"></i></button>
+<button class="tool-btn" onclick="addGradient()"><i class="fa fa-fill-drip"></i></button>
+<button class="tool-btn" onclick="applyGlow()"><i class="fa fa-sun"></i></button>
+
+<!-- LAYER -->
+<button class="tool-btn" onclick="bringForward()"><i class="fa fa-layer-group"></i></button>
+<button class="tool-btn" onclick="sendBackward()"><i class="fa fa-layer-group"></i></button>
+<button class="tool-btn" onclick="lockObject()"><i class="fa fa-lock"></i></button>
+<button class="tool-btn" onclick="duplicateObject()"><i class="fa fa-clone"></i></button>
+
+<!-- VIEW -->
+<button class="tool-btn" onclick="togglePanMode()"><i class="fa fa-hand"></i></button>
+<button class="tool-btn" onclick="toggleGrid()"><i class="fa fa-border-all"></i></button>
+<button class="tool-btn" onclick="toggleRulers()"><i class="fa fa-ruler"></i></button>
+<button class="tool-btn" onclick="toggleSnap()"><i class="fa fa-magnet"></i></button>
+<button class="tool-btn" onclick="addFrame()">Frame</button>
+
 </div>
 
-<div class="left-panel">
-<h2 class="panel-title">HB GRAPHICS</h2>
-
-<div class="control-group">
-<label>Font Family</label>
-<select id="fontFamily">
-<option>Poppins</option>
-<option>Orbitron</option>
-<option>Arial</option>
-<option>Impact</option>
-<option>Georgia</option>
-</select>
-</div>
+<h2 class="panel-title">Typography</h2>
 
 <div class="control-group">
 <label>Font Size</label>
-<input type="range" min="10" max="200" value="40" id="fontSize">
+<input type="range" id="fontSize" min="10" max="200" value="50">
 </div>
 
 <div class="control-group">
-<label>Color</label>
-<input type="color" id="colorPicker" value="#00e5ff">
+<label>Fill</label>
+<input type="color" id="fillColor" value="#00e5ff">
+</div>
+
+<div class="control-group">
+<label>Stroke</label>
+<input type="color" id="strokeColor" value="#ffffff">
+</div>
+
+<div class="control-group">
+<label>Stroke Width</label>
+<input type="range" id="strokeWidth" min="0" max="20" value="0">
+</div>
+
+</div>
+
+<div class="canvas-area">
+
+<canvas id="canvas"></canvas>
+
+<canvas id="minimap"></canvas>
+
+</div>
+
+<div class="rightbar">
+
+<h2 class="panel-title">Layers</h2>
+
+<div id="layers"></div>
+
+<h2 class="panel-title">Properties</h2>
+<div class="control-group">
+<label>Width (px)</label>
+<input type="number" id="objWidth">
+</div>
+
+<div class="control-group">
+<label>Height (px)</label>
+<input type="number" id="objHeight">
 </div>
 
 <div class="control-group">
 <label>Opacity</label>
-<input type="range" min="0" max="1" step="0.1" value="1" id="opacity">
+<input type="range" id="opacity"
+min="0"
+max="1"
+step="0.1"
+value="1">
 </div>
 
 <div class="control-group">
 <label>Rotation</label>
-<input type="range" min="0" max="360" value="0" id="rotate">
+<input type="range"
+id="rotation"
+min="0"
+max="360"
+value="0">
 </div>
 
-<h2 class="panel-title">TOOLS</h2>
-<button class="top-btn" onclick="bringFront()">Bring Front</button>
-<button class="top-btn" onclick="sendBack()">Send Back</button>
-<button class="top-btn" onclick="lockLayer()">Lock</button>
-<button class="top-btn" onclick="toggleLayer()">Hide</button>
-<button class="top-btn" onclick="addGlow()">Glow</button>
-<button class="top-btn" onclick="addDropShadow()">Shadow</button>
-<button class="top-btn" onclick="addOutline()">Outline</button>
-<button class="top-btn" onclick="alignLeft()">Left</button>
-<button class="top-btn" onclick="alignCenter()">Center</button>
-<button class="top-btn" onclick="alignRight()">Right</button>
+<h2 class="panel-title">Filters</h2>
 
-<h2 class="panel-title">Templates</h2>
-<button class="top-btn" onclick="posterTemplate()">Poster</button>
-<button class="top-btn" onclick="businessCardTemplate()">Business Card</button>
-</div>
+<div class="tool-grid">
 
-<div class="canvas-area">
-<div class="canvas-wrapper">
-<canvas id="canvas"></canvas>
-</div>
-</div>
-
-<div class="right-panel">
-<h2 class="panel-title">Properties</h2>
-<p id="objSize">W:0 H:0</p>
-
-<div class="control-group">
-<label>Text</label>
-<input type="text" id="textInput">
-</div>
-
-<h2 class="panel-title">Artboard</h2>
-<div class="control-group">
-<label>Width</label>
-<input type="number" id="boardWidth" value="1400">
-</div>
-
-<div class="control-group">
-<label>Height</label>
-<input type="number" id="boardHeight" value="800">
-</div>
-
-<div class="control-group">
-<label>Units</label>
-<select id="unitSelect">
-<option value="px">px</option>
-<option value="mm">mm</option>
-<option value="cm">cm</option>
-</select>
-</div>
-
-<button class="top-btn" onclick="applyArtboardSize()">Apply</button>
-
-<button class="tool-btn" onclick="boldText()">B</button>
-<button class="tool-btn" onclick="italicText()">I</button>
-<button class="tool-btn" onclick="underlineText()">U</button>
-<button class="tool-btn" onclick="textShadow()">S</button>
-<button class="tool-btn" onclick="textOutline()">O</button>
-<button class="tool-btn" onclick="roundedRect()">▭</button>
-<button class="tool-btn" onclick="starShape()">★</button>
-<button class="tool-btn" onclick="arrowShape()">➤</button>
-<button class="tool-btn" onclick="heartShape()">❤</button>
-<button class="tool-btn" onclick="randomColor()">🎨</button>
-<button class="tool-btn" onclick="blurObject()">🌫</button>
-<button class="tool-btn" onclick="opacityUp()">+</button>
-<button class="tool-btn" onclick="opacityDown()">-</button>
-<button class="tool-btn" onclick="rotateLeft()">⟲</button>
-<button class="tool-btn" onclick="rotateRight()">⟳</button>
-<button class="tool-btn" onclick="saveAsTemplate()">T</button>
-<button class="tool-btn" onclick="loadTemplate()">L</button>
-<button class="tool-btn" onclick="snapToggle()">📐</button>
-<button class="tool-btn" onclick="centerObject()">◎</button>
-<button class="tool-btn" onclick="fullscreenCanvas()">⛶</button>
-<button class="tool-btn" onclick="toggleBrush()">
-<i class="fa-solid fa-paintbrush"></i>
-</button>
-<button class="tool-btn" onclick="pickColor()">
-<i class="fa-solid fa-eye-dropper"></i>
-</button>
-<button class="tool-btn" onclick="enableEraser()">
-<i class="fa-solid fa-eraser"></i>
-</button>
-<button class="tool-btn" onclick="applyClipMask()">
-<i class="fa-solid fa-scissors"></i>
+<button class="tool-btn" onclick="grayscale()">
+<i class="fa fa-adjust"></i>
 </button>
 
-<h2 class="panel-title">IMAGE SETTINGS</h2>
+<button class="tool-btn" onclick="sepiaFilter()">
+<i class="fa fa-camera-retro"></i>
+</button>
 
-<div class="control-group">
-<label>Brightness</label>
-<input type="range" min="-1" max="1" step="0.1" id="brightness">
-</div>
+<button class="tool-btn" onclick="invertFilter()">
+<i class="fa fa-circle-notch"></i>
+</button>
 
-<div class="control-group">
-<label>Contrast</label>
-<input type="range" min="-1" max="1" step="0.1" id="contrast">
-</div>
-
-<div class="control-group">
-<label>Saturation</label>
-<input type="range" min="-1" max="1" step="0.1" id="saturation">
-</div>
-
-<p id="boardInfo"></p>
-
-<h2 class="panel-title">Pages</h2>
-<div id="pageList"></div>
-
-<h2 class="panel-title">Layers</h2>
-<div id="layers"></div>
-</div>
+<button class="tool-btn" onclick="pixelateFilter()">
+<i class="fa fa-th"></i>
+</button>
 
 </div>
+<button class="tool-btn" onclick="alignLeft()">
+<i class="fa fa-align-left"></i>
+</button>
 
-<input type="file" id="upload" hidden>
+<button class="tool-btn" onclick="alignCenter()">
+<i class="fa fa-align-center"></i>
+</button>
+
+<button class="tool-btn" onclick="alignRight()">
+<i class="fa fa-align-right"></i>
+</button>
+<h2 class="panel-title">AI Prompt</h2>
+
+<input type="text"
+id="aiPrompt"
+placeholder="Describe artwork..."
+style="width:100%;padding:10px;border:none;border-radius:10px;background:rgba(255,255,255,.08);color:white;">
+
+<button class="top-btn"
+style="margin-top:10px;width:100%;"
+onclick="generateAI()">
+Generate AI
+</button>
+
+</div>
+
+</div>
+
+<input type="file" id="imageUpload" hidden accept="image/*">
+<input type="file" id="svgUpload" hidden accept=".svg">
 
 <script>
+
 const canvas = new fabric.Canvas('canvas',{
 preserveObjectStacking:true,
-backgroundColor:'#ffffff'
+backgroundColor:'#fff',
+selection:true,
+renderOnAddRemove:false
 });
 
-canvas.setWidth(1400);
-canvas.setHeight(800);
+function setWorkspace(w, h) {
+    workspace.width = w;
+    workspace.height = h;
 
-let pages = [];
-let currentPage = 0;
-let undoStack = [];
-let redoStack = [];
-let isRestoring = false;
-let gridVisible = false;
-let gridLines = [];
-let unit = 'px';
-let isDrawingPen = false;
-let currentPath = null;
-let bezierMode = false;
-let bezierPoints = [];
-let activeBezierPath = null;
+    canvas.setWidth(w);
+    canvas.setHeight(h);
 
-function saveState(){
-if(isRestoring) return;
-undoStack.push(JSON.stringify(canvas));
-if(undoStack.length > 40) undoStack.shift();
-redoStack = [];
+    canvas.renderAll();
 }
 
-saveState();
+// default
+setWorkspace(1600, 900);
+const minimap = new fabric.StaticCanvas('minimap');
+let workspace = {
+    width: 1600,
+    height: 900,
+    unit: "px"
+};
+let undoStack = [];
+let redoStack = [];
+let isPanning = false;
+let gridVisible = false;
 
-canvas.on('object:added', saveState);
-canvas.on('object:modified', saveState);
-canvas.on('object:removed', saveState);
+function toast(msg){
+
+const div = document.createElement('div');
+
+div.className = 'toast';
+
+div.innerText = msg;
+
+document.body.appendChild(div);
+
+setTimeout(()=>{
+div.remove();
+},2000);
+
+}
+
+function saveHistory(){
+
+redoStack=[];
+
+undoStack.push(
+JSON.stringify(canvas.toDatalessJSON())
+);
+
+if(undoStack.length>50){
+undoStack.shift();
+}
+
+}
+
+let historyTimer;
+
+function queueHistory(){
+
+clearTimeout(historyTimer);
+
+historyTimer = setTimeout(()=>{
+saveHistory();
+},300);
+
+}
+
+canvas.on('object:added',queueHistory);
+canvas.on('object:modified',queueHistory);
+canvas.on('object:removed',queueHistory);
 
 function undo(){
-if(undoStack.length < 2) return;
-isRestoring = true;
+
+if(undoStack.length<2) return;
+
 redoStack.push(undoStack.pop());
+
 const state = undoStack[undoStack.length-1];
+
 canvas.loadFromJSON(state,()=>{
+
 canvas.renderAll();
 updateLayers();
-isRestoring = false;
+
 });
+
 }
 
 function redo(){
-if(redoStack.length === 0) return;
-isRestoring = true;
+
+if(!redoStack.length) return;
+
 const state = redoStack.pop();
+
 undoStack.push(state);
+
 canvas.loadFromJSON(state,()=>{
+
 canvas.renderAll();
 updateLayers();
-isRestoring = false;
+
 });
+
 }
 
 function addText(){
+
 const text = new fabric.IText('HB GRAPHICS',{
 left:200,
 top:200,
-fontSize:40,
+fontSize:50,
 fill:'#00e5ff',
 fontFamily:'Orbitron'
 });
+
 canvas.add(text);
+
 canvas.setActiveObject(text);
+
+canvas.requestRenderAll();
+
 updateLayers();
+
 }
 
 function addRectangle(){
+
 const rect = new fabric.Rect({
 left:200,
 top:200,
 width:250,
-height:140,
-fill:'#00e5ff',
+height:150,
 rx:20,
-ry:20
+ry:20,
+fill:'#7b00ff'
 });
+
 canvas.add(rect);
+
+canvas.requestRenderAll();
+
 updateLayers();
+
 }
 
 function addCircle(){
+
 const circle = new fabric.Circle({
-radius:70,
-fill:'#ff00c8',
 left:250,
-top:250
+top:250,
+radius:80,
+fill:'#ff00c8'
 });
+
 canvas.add(circle);
+
+canvas.requestRenderAll();
+
 updateLayers();
+
 }
 
-function addTriangle(){
-const tri = new fabric.Triangle({
-width:140,
-height:140,
-fill:'#7b00ff',
+function addPolygon(){
+
+const poly = new fabric.Polygon([
+{x:100,y:0},
+{x:200,y:80},
+{x:160,y:180},
+{x:40,y:180},
+{x:0,y:80}
+],{
 left:300,
-top:200
+top:250,
+fill:'#00e5ff'
 });
-canvas.add(tri);
+
+canvas.add(poly);
+
+canvas.requestRenderAll();
+
 updateLayers();
+
 }
 
-function addLine(){
-const line = new fabric.Line([50,100,400,100],{
-stroke:'#00e5ff',
-strokeWidth:6
-});
-canvas.add(line);
-updateLayers();
+function enableBrush(){
+
+canvas.isDrawingMode=!canvas.isDrawingMode;
+
+canvas.freeDrawingBrush =
+new fabric.PencilBrush(canvas);
+
+canvas.freeDrawingBrush.width = 5;
+
+canvas.freeDrawingBrush.color = '#00e5ff';
+
+toast('Brush Mode');
+
 }
 
-function triggerUpload(){
-document.getElementById('upload').click();
-}
+function duplicateObject(){
 
-document.getElementById('upload').addEventListener('change',e=>{
-const reader = new FileReader();
-reader.onload = evt=>{
-fabric.Image.fromURL(evt.target.result,img=>{
-img.set({ left:150, top:150, scaleX:.5, scaleY:.5 });
-canvas.add(img);
-updateLayers();
-});
-};
-reader.readAsDataURL(e.target.files[0]);
-});
-
-function deleteSelected(){
 const obj = canvas.getActiveObject();
-if(obj){
-canvas.remove(obj);
-updateLayers();
-}
-}
 
-function duplicateLayer(){
-const obj = canvas.getActiveObject();
 if(!obj) return;
+
 obj.clone(clone=>{
-clone.set({ left: obj.left+20, top: obj.top+20 });
+
+clone.set({
+left:obj.left+20,
+top:obj.top+20
+});
+
 canvas.add(clone);
-canvas.setActiveObject(clone);
+
+canvas.requestRenderAll();
+
 updateLayers();
-});
-}
 
-function bringFront(){
-const obj = canvas.getActiveObject();
-if(obj){
-canvas.bringToFront(obj);
-canvas.renderAll();
-}
-}
-
-function sendBack(){
-const obj = canvas.getActiveObject();
-if(obj){
-canvas.sendToBack(obj);
-canvas.renderAll();
-}
-}
-
-function toggleLayer(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.visible = !obj.visible;
-canvas.renderAll();
-}
-}
-
-function lockLayer(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.selectable = !obj.selectable;
-obj.evented = obj.selectable;
-canvas.renderAll();
-}
-}
-
-function addGlow(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.set('shadow',{
-color:'#00e5ff',
-blur:30,
-offsetX:0,
-offsetY:0
-});
-canvas.renderAll();
-}
-}
-
-function addDropShadow(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.set('shadow','10px 10px 25px rgba(0,0,0,.4)');
-canvas.renderAll();
-}
-}
-
-function addOutline(){
-const obj = canvas.getActiveObject();
-if(obj && obj.type === 'i-text'){
-obj.set({ stroke:'#ffffff', strokeWidth:2 });
-canvas.renderAll();
-}
-}
-
-function alignLeft(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.left = 40;
-canvas.renderAll();
-}
-}
-
-function alignCenter(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.left = canvas.width/2 - obj.getScaledWidth()/2;
-canvas.renderAll();
-}
-}
-
-function alignRight(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.left = canvas.width - obj.getScaledWidth() - 40;
-canvas.renderAll();
-}
-}
-
-function enablePen(){
-bezierMode = false;
-isDrawingPen = true;
-canvas.isDrawingMode = false;
-}
-
-function exitPen(){
-isDrawingPen = false;
-bezierMode = false;
-currentPath = null;
-canvas.selection = true;
-}
-
-canvas.on('mouse:down',opt=>{
-if(isDrawingPen){
-const p = canvas.getPointer(opt.e);
-currentPath = new fabric.Path(`M ${p.x} ${p.y}`,{
-stroke:'#00e5ff',
-strokeWidth:3,
-fill:''
-});
-canvas.add(currentPath);
-}
-
-if(bezierMode){
-const p = canvas.getPointer(opt.e);
-bezierPoints.push({
-x:p.x,
-y:p.y,
-cp1x:p.x-50,
-cp1y:p.y-50,
-cp2x:p.x+50,
-cp2y:p.y+50
-});
-updateBezierPath();
-}
 });
 
-canvas.on('mouse:move',opt=>{
-if(isDrawingPen && currentPath){
-const p = canvas.getPointer(opt.e);
-currentPath.path.push(['L',p.x,p.y]);
-canvas.renderAll();
 }
 
-if(bezierMode && bezierPoints.length){
-const p = canvas.getPointer(opt.e);
-let last = bezierPoints[bezierPoints.length-1];
-last.cp2x = p.x;
-last.cp2y = p.y;
-updateBezierPath();
-}
-});
+function deleteObject(){
 
-canvas.on('mouse:up',()=>{
-currentPath = null;
-});
+const obj = canvas.getActiveObject();
 
-function enableBezierPen(){
-bezierMode = true;
-bezierPoints = [];
-activeBezierPath = new fabric.Path('M 0 0',{
-stroke:'#00e5ff',
-strokeWidth:3,
-fill:'',
-selectable:false
-});
-canvas.add(activeBezierPath);
-}
+if(obj){
 
-function updateBezierPath(){
-if(bezierPoints.length < 2) return;
-let d = `M ${bezierPoints[0].x} ${bezierPoints[0].y}`;
-for(let i=1;i<bezierPoints.length;i++){
-let p0 = bezierPoints[i-1];
-let p1 = bezierPoints[i];
-d += ` C ${p0.cp2x} ${p0.cp2y}, ${p1.cp1x} ${p1.cp1y}, ${p1.x} ${p1.y}`;
-}
-activeBezierPath.set({ path: fabric.Path.parsePath(d) });
-canvas.renderAll();
-}
+canvas.remove(obj);
 
-function exportPNG(){
-const link = document.createElement('a');
-link.download = 'hb-graphics.png';
-link.href = canvas.toDataURL({ format:'png', quality:1, multiplier:2 });
-link.click();
-}
+canvas.requestRenderAll();
 
-function exportJPG(){
-const link = document.createElement('a');
-link.download = 'hb-graphics.jpg';
-link.href = canvas.toDataURL({ format:'jpeg', quality:1, multiplier:2 });
-link.click();
-}
-
-function exportSVG(){
-const svg = canvas.toSVG();
-const blob = new Blob([svg],{ type:'image/svg+xml' });
-const link = document.createElement('a');
-link.download = 'hb-graphics.svg';
-link.href = URL.createObjectURL(blob);
-link.click();
-}
-
-async function exportPDF(){
-const { jsPDF } = window.jspdf;
-const pdf = new jsPDF('landscape','px',[canvas.width,canvas.height]);
-const img = canvas.toDataURL({ format:'png', multiplier:2 });
-pdf.addImage(img,'PNG',0,0,canvas.width,canvas.height);
-pdf.save('hb-graphics.pdf');
-}
-
-function saveProject(){
-localStorage.setItem('hb_graphics_project',JSON.stringify(canvas.toJSON()));
-alert('Project Saved');
-}
-
-function loadProject(){
-const data = localStorage.getItem('hb_graphics_project');
-if(data){
-canvas.loadFromJSON(data,()=>{
-canvas.renderAll();
 updateLayers();
-});
+
 }
+
+}
+
+function addGradient(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj) return;
+
+obj.set('fill',new fabric.Gradient({
+
+type:'linear',
+
+coords:{
+x1:0,
+y1:0,
+x2:obj.width,
+y2:obj.height
+},
+
+colorStops:[
+{offset:0,color:'#00e5ff'},
+{offset:1,color:'#7b00ff'}
+]
+
+}));
+
+canvas.requestRenderAll();
+
 }
 
 function updateLayers(){
+
 const box = document.getElementById('layers');
-box.innerHTML = '';
+
+box.innerHTML='';
+
 canvas.getObjects().forEach((obj,index)=>{
+
 const div = document.createElement('div');
-div.className = 'layer';
+
+div.className='layer';
+
 div.innerHTML = `
-<span>Layer ${index+1}</span>
+<span>${obj.type}</span>
+
 <div>
-<button onclick="toggleObj(${index})">👁</button>
-<button onclick="lockObj(${index})">🔒</button>
-</div>`;
 
-div.onclick = ()=>{
+<button onclick="bringLayerForward(${index})">
+⬆
+</button>
+
+<button onclick="sendLayerBackward(${index})">
+⬇
+</button>
+
+<button onclick="toggleVisibility(${index})">
+👁
+</button>
+
+<button onclick="removeLayer(${index})">
+✖
+</button>
+
+</div>
+`;
+div.onclick=()=>{
+
 canvas.setActiveObject(obj);
+
 canvas.renderAll();
+
 };
+
 box.appendChild(div);
+
 });
+
 }
 
-function toggleObj(index){
+function toggleVisibility(index){
+
 const obj = canvas.getObjects()[index];
-if(obj){
+
 obj.visible = !obj.visible;
-canvas.renderAll();
-}
+
+canvas.requestRenderAll();
+
 }
 
-function lockObj(index){
+function removeLayer(index){
+
 const obj = canvas.getObjects()[index];
-if(obj){
-obj.selectable = !obj.selectable;
-obj.evented = obj.selectable;
-canvas.renderAll();
-}
-}
 
-function posterTemplate(){
-canvas.clear();
-canvas.backgroundColor = '#111827';
-const title = new fabric.IText('FUTURE DESIGN',{
-left:280,
-top:170,
-fontSize:95,
-fill:'#00e5ff',
-fontFamily:'Orbitron'
-});
-const sub = new fabric.IText('HB GRAPHICS AI STUDIO',{
-left:420,
-top:320,
-fontSize:36,
-fill:'#ffffff'
-});
-canvas.add(title,sub);
+canvas.remove(obj);
+
+canvas.requestRenderAll();
+
 updateLayers();
+
 }
 
-function businessCardTemplate(){
-canvas.clear();
-canvas.backgroundColor = '#0f172a';
-const card = new fabric.Rect({
-left:350,
-top:180,
-width:700,
-height:400,
-rx:30,
-ry:30,
-fill:'#111827'
-});
-const title = new fabric.IText('HB GRAPHICS',{
-left:430,
-top:280,
-fontSize:54,
-fill:'#00e5ff',
-fontFamily:'Orbitron'
-});
-canvas.add(card,title);
+function uploadImage(){
+
+document.getElementById('imageUpload').click();
+
+}
+
+document.getElementById('imageUpload')
+.addEventListener('change',function(e){
+
+const file = e.target.files[0];
+
+const reader = new FileReader();
+
+reader.onload = function(f){
+
+fabric.Image.fromURL(f.target.result,img=>{
+
+img.scaleToWidth(400);
+
+canvas.add(img);
+
+canvas.requestRenderAll();
+
 updateLayers();
-}
 
-function newPage(){
-pages[currentPage] = JSON.stringify(canvas.toJSON());
-currentPage = pages.length;
-pages.push(null);
-canvas.clear();
-canvas.backgroundColor = '#ffffff';
-updatePages();
-}
-
-function switchPage(index){
-if(pages[index]){
-canvas.loadFromJSON(pages[index],()=>{
-canvas.renderAll();
-updateLayers();
 });
-}
-currentPage = index;
-}
 
-function updatePages(){
-const box = document.getElementById('pageList');
-box.innerHTML = '';
-pages.forEach((p,i)=>{
-const div = document.createElement('div');
-div.className = 'page-item';
-div.innerText = 'Page ' + (i+1);
-div.onclick = ()=> switchPage(i);
-box.appendChild(div);
+};
+
+reader.readAsDataURL(file);
+
 });
+
+function uploadSVG(){
+
+document.getElementById('svgUpload').click();
+
 }
 
-function toggleGrid(){
-if(gridVisible){
-gridLines.forEach(l=>canvas.remove(l));
-gridLines=[];
-gridVisible=false;
-canvas.renderAll();
-return;
-}
+document.getElementById('svgUpload')
+.addEventListener('change',function(e){
 
-for(let i=0;i<canvas.width/50;i++){
-const line = new fabric.Line([i*50,0,i*50,canvas.height],{
-stroke:'rgba(255,255,255,.08)',
-selectable:false,
-evented:false
-});
-gridLines.push(line);
-canvas.add(line);
-canvas.sendToBack(line);
-}
+const file = e.target.files[0];
 
-for(let i=0;i<canvas.height/50;i++){
-const line = new fabric.Line([0,i*50,canvas.width,i*50],{
-stroke:'rgba(255,255,255,.08)',
-selectable:false,
-evented:false
-});
-gridLines.push(line);
-canvas.add(line);
-canvas.sendToBack(line);
-}
+const reader = new FileReader();
 
-gridVisible = true;
-canvas.renderAll();
-}
+reader.onload = function(f){
 
-function applyArtboardSize(){
-const w = parseFloat(document.getElementById('boardWidth').value);
-const h = parseFloat(document.getElementById('boardHeight').value);
-unit = document.getElementById('unitSelect').value;
+fabric.loadSVGFromString(
+f.target.result,
 
-let widthPx = w;
-let heightPx = h;
+(objects,options)=>{
 
-if(unit === 'mm'){
-widthPx = w * 3.78;
-heightPx = h * 3.78;
-}
-
-if(unit === 'cm'){
-widthPx = w * 37.8;
-heightPx = h * 37.8;
-}
-
-canvas.setWidth(widthPx);
-canvas.setHeight(heightPx);
-fitCanvasToScreen();
-canvas.renderAll();
-
-document.getElementById('boardInfo').innerText = `${w} × ${h} ${unit}`;
-}
-
-function fitCanvasToScreen(){
-const wrapper = document.querySelector('.canvas-wrapper');
-const availableWidth = wrapper.clientWidth - 40;
-const availableHeight = wrapper.clientHeight - 40;
-
-const scale = Math.min(
-availableWidth / canvas.width,
-availableHeight / canvas.height
+const obj = fabric.util.groupSVGElements(
+objects,
+options
 );
 
-canvas.setZoom(scale);
-canvas.viewportTransform[4] = (availableWidth - canvas.width * scale)/2;
-canvas.viewportTransform[5] = (availableHeight - canvas.height * scale)/2;
-canvas.requestRenderAll();
-}
+canvas.add(obj);
 
-window.addEventListener('resize',fitCanvasToScreen);
-window.addEventListener('orientationchange',()=>{
-setTimeout(fitCanvasToScreen,300);
+canvas.requestRenderAll();
+
+updateLayers();
+
 });
 
-setTimeout(fitCanvasToScreen,200);
+};
 
-canvas.on('selection:created',updateInspector);
-canvas.on('selection:updated',updateInspector);
+reader.readAsText(file);
 
-function updateInspector(){
+});
+
+function exportPNG(){
+
+const link = document.createElement('a');
+
+link.download='hbgraphics.png';
+
+link.href = canvas.toDataURL({
+format:'png',
+multiplier:2
+});
+
+link.click();
+
+}
+
+function exportJPG(){
+
+const link = document.createElement('a');
+
+link.download='hbgraphics.jpg';
+
+link.href = canvas.toDataURL({
+format:'jpeg',
+multiplier:2
+});
+
+link.click();
+
+}
+
+function exportSVG(){
+
+const svg = canvas.toSVG();
+
+const blob = new Blob([svg],{
+type:'image/svg+xml'
+});
+
+const link = document.createElement('a');
+
+link.href = URL.createObjectURL(blob);
+
+link.download='hbgraphics.svg';
+
+link.click();
+
+}
+
+async function exportPDF(){
+
+const { jsPDF } = window.jspdf;
+
+const pdf = new jsPDF(
+'landscape',
+'px',
+[canvas.width,canvas.height]
+);
+
+const img = canvas.toDataURL({
+format:'png'
+});
+
+pdf.addImage(
+img,
+'PNG',
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+pdf.save('hbgraphics.pdf');
+
+}
+
+function saveProject(){
+
+localStorage.setItem(
+'hb_project',
+JSON.stringify(canvas.toJSON())
+);
+
+toast('Project Saved');
+
+}
+
+function loadProject(){
+
+const data = localStorage.getItem('hb_project');
+
+if(!data) return;
+
+canvas.loadFromJSON(data,()=>{
+
+canvas.renderAll();
+
+updateLayers();
+
+toast('Project Loaded');
+
+});
+
+}
+
+function generateAI(){
+
+const prompt =
+document.getElementById('aiPrompt').value;
+
+toast('AI Concept: '+prompt);
+
+}
+
+document.getElementById('fillColor')
+.addEventListener('input',function(){
+
 const obj = canvas.getActiveObject();
+
+if(obj){
+
+obj.set('fill',this.value);
+
+canvas.requestRenderAll();
+
+}
+
+});
+
+document.getElementById('strokeColor')
+.addEventListener('input',function(){
+
+const obj = canvas.getActiveObject();
+
+if(obj){
+
+obj.set('stroke',this.value);
+
+canvas.requestRenderAll();
+
+}
+
+});
+
+document.getElementById('strokeWidth')
+.addEventListener('input',function(){
+
+const obj = canvas.getActiveObject();
+
+if(obj){
+
+obj.set('strokeWidth',
+parseInt(this.value));
+
+canvas.requestRenderAll();
+
+}
+
+});
+
+document.getElementById('opacity')
+.addEventListener('input',function(){
+
+const obj = canvas.getActiveObject();
+
+if(obj){
+
+obj.set('opacity',
+parseFloat(this.value));
+
+canvas.requestRenderAll();
+
+}
+
+});
+
+document.getElementById('rotation')
+.addEventListener('input',function(){
+
+const obj = canvas.getActiveObject();
+
+if(obj){
+
+obj.set('angle',
+parseInt(this.value));
+
+canvas.requestRenderAll();
+
+}
+
+});
+
+canvas.on('selection:created',syncControls);
+
+canvas.on('selection:updated',syncControls);
+
+function syncControls(){
+
+const obj = canvas.getActiveObject();
+
 if(!obj) return;
 
-if(obj.width){
-document.getElementById('objSize').innerText =
-`W:${Math.round(obj.getScaledWidth())} H:${Math.round(obj.getScaledHeight())}`;
+document.getElementById('opacity').value =
+obj.opacity || 1;
+
+document.getElementById('rotation').value =
+obj.angle || 0;
+
 }
 
-if(obj.type === 'i-text'){
-document.getElementById('textInput').value = obj.text;
-}
+canvas.on('mouse:wheel',function(opt){
 
-document.getElementById('opacity').value = obj.opacity || 1;
-document.getElementById('rotate').value = obj.angle || 0;
-}
+const delta = opt.e.deltaY;
 
-document.getElementById('fontSize').addEventListener('input',function(){
-const obj = canvas.getActiveObject();
-if(obj && obj.type === 'i-text'){
-obj.set({ fontSize: parseInt(this.value) });
-canvas.renderAll();
-}
+let zoom = canvas.getZoom();
+
+zoom *= 0.999 ** delta;
+
+if(zoom > 5) zoom = 5;
+
+if(zoom < 0.2) zoom = 0.2;
+
+canvas.zoomToPoint({
+x:opt.e.offsetX,
+y:opt.e.offsetY
+},zoom);
+
+opt.e.preventDefault();
+
+opt.e.stopPropagation();
+
 });
 
-document.getElementById('fontFamily').addEventListener('change',function(){
-const obj = canvas.getActiveObject();
-if(obj && obj.type === 'i-text'){
-obj.set({ fontFamily:this.value });
-canvas.renderAll();
+function togglePanMode(){
+
+isPanning = !isPanning;
+
+toast(isPanning ? 'Pan Enabled' : 'Pan Disabled');
+
 }
+
+canvas.on('mouse:down',function(opt){
+
+if(isPanning){
+
+const evt = opt.e;
+
+this.isDragging = true;
+
+this.selection = false;
+
+this.lastPosX = evt.clientX;
+
+this.lastPosY = evt.clientY;
+
+}
+
 });
 
-document.getElementById('colorPicker').addEventListener('input',function(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.set({ fill:this.value });
-canvas.renderAll();
+canvas.on('mouse:move',function(opt){
+
+if(this.isDragging){
+
+const e = opt.e;
+
+const vpt = this.viewportTransform;
+
+vpt[4] += e.clientX - this.lastPosX;
+
+vpt[5] += e.clientY - this.lastPosY;
+
+this.requestRenderAll();
+
+this.lastPosX = e.clientX;
+
+this.lastPosY = e.clientY;
+
 }
+
 });
 
-document.getElementById('opacity').addEventListener('input',function(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.set({ opacity:parseFloat(this.value) });
-canvas.renderAll();
-}
+canvas.on('mouse:up',function(){
+
+this.isDragging = false;
+
+this.selection = true;
+
 });
 
-document.getElementById('rotate').addEventListener('input',function(){
-const obj = canvas.getActiveObject();
-if(obj){
-obj.set({ angle:parseInt(this.value) });
+function toggleGrid(){
+
+gridVisible = !gridVisible;
+
+canvas.backgroundColor =
+gridVisible
+? '#f5f5f5'
+: '#ffffff';
+
 canvas.renderAll();
+
+toast(
+gridVisible
+? 'Grid Enabled'
+: 'Grid Disabled'
+);
+
 }
+
+canvas.on('object:moving',e=>{
+
+const obj = e.target;
+
+canvas.getObjects().forEach(other=>{
+
+if(other===obj) return;
+
+if(
+snapEnabled &&
+Math.abs(obj.left-other.left)<10
+){
+obj.left = other.left;
+}
+
+if(Math.abs(obj.top-other.top)<10){
+obj.top = other.top;
+}
+
 });
 
-document.getElementById('textInput').addEventListener('input',function(){
-const obj = canvas.getActiveObject();
-if(obj && obj.type === 'i-text'){
-obj.text = this.value;
-canvas.renderAll();
-}
 });
 
 document.addEventListener('keydown',e=>{
-if(e.key === 'Delete') deleteSelected();
 
-if(e.ctrlKey && e.key.toLowerCase() === 'd'){
-e.preventDefault();
-duplicateLayer();
+if(e.key==='Delete'){
+
+deleteObject();
+
 }
 
-if(e.ctrlKey && e.key.toLowerCase() === 'z'){
+if(e.ctrlKey && e.key==='d'){
+
+e.preventDefault();
+
+duplicateObject();
+
+}
+
+if(e.ctrlKey && e.key==='z'){
+
+e.preventDefault();
+
+undo();
+
+}
+
+if(e.ctrlKey && e.key==='y'){
+
+e.preventDefault();
+
+redo();
+
+}
+
+});
+
+function updateMinimap(){
+
+minimap.clear();
+
+canvas.getObjects().forEach(obj=>{
+
+obj.clone(clone=>{
+
+clone.scaleX *= 0.1;
+clone.scaleY *= 0.1;
+
+clone.left *= 0.1;
+clone.top *= 0.1;
+
+minimap.add(clone);
+
+});
+
+});
+
+minimap.renderAll();
+
+}
+
+setInterval(updateMinimap,1000);
+
+setInterval(()=>{
+
+localStorage.setItem(
+'hb_autosave',
+JSON.stringify(canvas.toJSON())
+);
+
+},10000);
+
+saveHistory();
+
+updateLayers();
+
+canvas.requestRenderAll();
+
+toast('HB Graphics AI Studio Pro V3 Ready');
+
+function enableEraser(){
+
+canvas.isDrawingMode = true;
+
+canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+
+canvas.freeDrawingBrush.color = "#ffffff";
+
+canvas.freeDrawingBrush.width = 30;
+
+toast("Eraser Enabled");
+
+}
+function enableSpray(){
+
+canvas.isDrawingMode = true;
+
+canvas.freeDrawingBrush = new fabric.SprayBrush(canvas);
+
+canvas.freeDrawingBrush.width = 20;
+
+canvas.freeDrawingBrush.color = "#00e5ff";
+
+toast("Spray Tool");
+
+}
+function enablePencil(){
+
+canvas.isDrawingMode = true;
+
+canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+
+canvas.freeDrawingBrush.width = 2;
+
+canvas.freeDrawingBrush.color = "#000";
+
+toast("Pencil Tool");
+
+}
+function blurObject(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj) return;
+
+obj.filters = [
+new fabric.Image.filters.Blur({
+blur:0.5
+})
+];
+
+obj.applyFilters();
+
+canvas.renderAll();
+
+toast("Blur Applied");
+
+}
+function blurObject(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj) return;
+
+obj.filters = [
+new fabric.Image.filters.Blur({
+blur:0.5
+})
+];
+
+obj.applyFilters();
+
+canvas.renderAll();
+
+toast("Blur Applied");
+
+}
+function applyShadow(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj) return;
+
+obj.set('shadow',{
+color:'rgba(0,0,0,0.5)',
+blur:20,
+offsetX:10,
+offsetY:10
+});
+
+canvas.renderAll();
+
+toast("Shadow Added");
+
+}
+
+function applyGlow(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj) return;
+
+obj.set('shadow',{
+color:'#00e5ff',
+blur:40
+});
+
+canvas.renderAll();
+
+toast("Glow Effect");
+
+}
+function addStar(){
+
+const star = new fabric.Polygon([
+{x:100,y:0},
+{x:120,y:70},
+{x:190,y:70},
+{x:135,y:115},
+{x:155,y:185},
+{x:100,y:145},
+{x:45,y:185},
+{x:65,y:115},
+{x:10,y:70},
+{x:80,y:70}
+],{
+left:300,
+top:300,
+fill:'#ffcc00'
+});
+
+canvas.add(star);
+
+canvas.renderAll();
+
+}
+let penPoints = [];
+
+function enablePenTool(){
+
+canvas.off('mouse:down');
+
+canvas.on('mouse:down',function(opt){
+
+const p = canvas.getPointer(opt.e);
+
+penPoints.push({
+x:p.x,
+y:p.y
+});
+
+if(penPoints.length > 1){
+
+const pathData = `M ${penPoints[0].x} ${penPoints[0].y}
+L ${penPoints[1].x} ${penPoints[1].y}`;
+
+const path = new fabric.Path(pathData,{
+stroke:'#00e5ff',
+fill:'',
+strokeWidth:2
+});
+
+canvas.add(path);
+
+penPoints=[];
+
+}
+
+});
+
+toast("Pen Tool Enabled");
+
+}
+function groupObjects(){
+
+if(!canvas.getActiveObject()) return;
+
+if(canvas.getActiveObject().type !== 'activeSelection') return;
+
+canvas.getActiveObject().toGroup();
+
+canvas.renderAll();
+
+}
+function ungroupObjects(){
+
+const obj = canvas.getActiveObject();
+
+if(obj.type === 'group'){
+
+obj.toActiveSelection();
+
+canvas.renderAll();
+
+}
+
+}
+function bringForward(){
+
+const obj = canvas.getActiveObject();
+
+if(obj){
+
+canvas.bringForward(obj);
+
+canvas.renderAll();
+
+}
+
+}
+function sendBackward(){
+
+const obj = canvas.getActiveObject();
+
+if(obj){
+
+canvas.sendBackwards(obj);
+
+canvas.renderAll();
+
+}
+
+}
+function lockObject(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj) return;
+
+obj.selectable = false;
+
+obj.evented = false;
+
+canvas.discardActiveObject();
+
+canvas.renderAll();
+
+toast("Layer Locked");
+
+}
+function cropImage(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj || obj.type !== 'image') return;
+
+obj.clipPath = new fabric.Rect({
+width:200,
+height:200,
+originX:'center',
+originY:'center'
+});
+
+canvas.renderAll();
+
+toast("Image Cropped");
+
+}
+canvas.on('object:moving', function(e){
+
+const obj = e.target;
+
+canvas.getObjects().forEach(function(other){
+
+if(other === obj) return;
+
+if(Math.abs(obj.left - other.left) < 5){
+
+obj.left = other.left;
+
+}
+
+if(Math.abs(obj.top - other.top) < 5){
+
+obj.top = other.top;
+
+}
+
+});
+
+});
+document.addEventListener('keydown',e=>{
+
+if(e.key==='Delete'){
+deleteObject();
+}
+
+if(e.ctrlKey && e.key==='d'){
+e.preventDefault();
+duplicateObject();
+}
+
+if(e.ctrlKey && e.key==='g'){
+e.preventDefault();
+groupObjects();
+}
+
+if(e.ctrlKey && e.key==='u'){
+e.preventDefault();
+ungroupObjects();
+}
+
+if(e.ctrlKey && e.key==='l'){
+e.preventDefault();
+lockObject();
+}
+
+if(e.ctrlKey && e.key==='z'){
 e.preventDefault();
 undo();
 }
 
-if(e.ctrlKey && e.key.toLowerCase() === 'y'){
+if(e.ctrlKey && e.key==='y'){
 e.preventDefault();
 redo();
 }
+
+});
+async function generateAI(){
+
+const prompt =
+document.getElementById('aiPrompt').value;
+
+const url =
+`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`;
+
+fabric.Image.fromURL(url,function(img){
+
+img.scaleToWidth(500);
+
+canvas.add(img);
+
+canvas.renderAll();
+
+toast("AI Artwork Generated");
+
+},{
+crossOrigin:'anonymous'
 });
 
-canvas.on('object:moving',e=>{
-const obj = e.target;
-obj.left = Math.round(obj.left / 5) * 5;
-obj.top = Math.round(obj.top / 5) * 5;
+}
+async function generateAI(){
+
+const prompt =
+document.getElementById('aiPrompt').value;
+
+const url =
+`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`;
+
+fabric.Image.fromURL(url,function(img){
+
+img.scaleToWidth(500);
+
+canvas.add(img);
+
+canvas.renderAll();
+
+toast("AI Artwork Generated");
+
+},{
+crossOrigin:'anonymous'
 });
 
-canvas.on('mouse:wheel',opt=>{
-opt.e.preventDefault();
-let zoom = canvas.getZoom();
-zoom *= 0.999 ** opt.e.deltaY;
-if(zoom > 5) zoom = 5;
-if(zoom < .2) zoom = .2;
-canvas.zoomToPoint({ x:opt.e.offsetX, y:opt.e.offsetY },zoom);
-});
-
-let touchStartDistance = 0;
-canvas.upperCanvasEl.addEventListener('touchmove',function(e){
-if(e.touches.length === 2){
-e.preventDefault();
-const dx = e.touches[0].clientX - e.touches[1].clientX;
-const dy = e.touches[0].clientY - e.touches[1].clientY;
-const distance = Math.sqrt(dx*dx + dy*dy);
-
-if(!touchStartDistance) touchStartDistance = distance;
-
-let zoom = canvas.getZoom();
-zoom *= distance / touchStartDistance;
-
-if(zoom > 5) zoom = 5;
-if(zoom < .2) zoom = .2;
-
-canvas.setZoom(zoom);
-touchStartDistance = distance;
 }
-},{ passive:false });
+function grayscale(){
 
-canvas.upperCanvasEl.addEventListener('touchend',()=>{
-touchStartDistance = 0;
-});
+const obj = canvas.getActiveObject();
 
-setInterval(()=>{
-localStorage.setItem('hb_autosave',JSON.stringify(canvas.toJSON()));
-},15000);
+if(!obj || obj.type !== 'image') return;
 
-fabric.Object.prototype.transparentCorners = false;
-canvas.selectionColor = 'rgba(0,229,255,.2)';
-canvas.selectionBorderColor = '#00e5ff';
-/***********************
-NEW TEXT TOOLS
-***********************/
-function boldText(){
-let obj = canvas.getActiveObject();
-if(obj && obj.type==="i-text"){
-obj.set("fontWeight", obj.fontWeight==="bold"?"normal":"bold");
+obj.filters.push(
+new fabric.Image.filters.Grayscale()
+);
+
+obj.applyFilters();
+
 canvas.renderAll();
-}}
 
-function italicText(){
-let obj = canvas.getActiveObject();
-if(obj && obj.type==="i-text"){
-obj.set("fontStyle", obj.fontStyle==="italic"?"normal":"italic");
-canvas.renderAll();
-}}
+}
+let snapEnabled = true;
 
-function underlineText(){
-let obj = canvas.getActiveObject();
-if(obj && obj.type==="i-text"){
-obj.set("underline", !obj.underline);
-canvas.renderAll();
-}}
+function toggleSnap(){
 
-function textShadow(){
-let obj = canvas.getActiveObject();
-if(obj){
-obj.set("shadow","2px 2px 10px rgba(0,0,0,0.6)");
-canvas.renderAll();
-}}
+snapEnabled = !snapEnabled;
 
-function textOutline(){
-let obj = canvas.getActiveObject();
-if(obj && obj.type==="i-text"){
-obj.set({ stroke:"#fff", strokeWidth:2 });
-canvas.renderAll();
-}}
+toast(
+snapEnabled
+? "Snap Enabled"
+: "Snap Disabled"
+);
 
-/***********************
-NEW SHAPES
-***********************/
-function roundedRect(){
-canvas.add(new fabric.Rect({
-left:200, top:200,
-width:180, height:120,
-rx:30, ry:30,
-fill:"#7b00ff"
-}));
-updateLayers();
+}
+function toggleRulers(){
+
+const existing =
+document.getElementById('ruler-top');
+
+if(existing){
+
+existing.remove();
+
+document.getElementById('ruler-left').remove();
+
+toast("Rulers Hidden");
+
+return;
+
 }
 
-function starShape(){
-let star = new fabric.Polygon([
-{x:50,y:0},{x:60,y:35},{x:95,y:35},
-{x:65,y:55},{x:75,y:90},
-{x:50,y:70},{x:25,y:90},
-{x:35,y:55},{x:5,y:35},{x:40,y:35}
-],{
-left:200, top:200,
-fill:"#00e5ff"
-});
-canvas.add(star);
-updateLayers();
+const topRuler = document.createElement('div');
+
+topRuler.id = 'ruler-top';
+
+topRuler.style = `
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:20px;
+background:#111;
+z-index:999;
+`;
+
+const leftRuler = document.createElement('div');
+
+leftRuler.id = 'ruler-left';
+
+leftRuler.style = `
+position:absolute;
+top:0;
+left:0;
+width:20px;
+height:100%;
+background:#111;
+z-index:999;
+`;
+
+document.querySelector('.canvas-area')
+.appendChild(topRuler);
+
+document.querySelector('.canvas-area')
+.appendChild(leftRuler);
+
+toast("Rulers Enabled");
+
+}
+function removeBackground(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj || obj.type !== 'image'){
+
+toast("Select image first");
+
+return;
+
 }
 
-function arrowShape(){
-canvas.add(new fabric.Triangle({
-left:200, top:200,
-width:120, height:120,
-fill:"#ff00c8"
-}));
-updateLayers();
-}
+obj.filters.push(
+new fabric.Image.filters.RemoveColor({
+color:'#ffffff',
+distance:0.2
+})
+);
 
-function heartShape(){
-canvas.add(new fabric.Circle({
-left:200, top:200,
-radius:50,
-fill:"red"
-}));
-updateLayers();
-}
+obj.applyFilters();
 
-function randomColor(){
-let obj = canvas.getActiveObject();
-if(obj){
-obj.set("fill","#"+Math.floor(Math.random()*16777215).toString(16));
 canvas.renderAll();
-}}
 
-/***********************
-EDITING POWER
-***********************/
-function blurObject(){
-let obj = canvas.getActiveObject();
-if(obj){
-obj.set("opacity",0.5);
-canvas.renderAll();
-}}
+toast("Background Removed");
 
-function opacityUp(){
-let obj = canvas.getActiveObject();
-if(obj){
-obj.set("opacity",Math.min(1,(obj.opacity||1)+0.1));
-canvas.renderAll();
-}}
-
-function opacityDown(){
-let obj = canvas.getActiveObject();
-if(obj){
-obj.set("opacity",Math.max(0.1,(obj.opacity||1)-0.1));
-canvas.renderAll();
-}}
-
-function rotateLeft(){
-let obj = canvas.getActiveObject();
-if(obj){
-obj.set("angle",(obj.angle||0)-15);
-canvas.renderAll();
-}}
-
-function rotateRight(){
-let obj = canvas.getActiveObject();
-if(obj){
-obj.set("angle",(obj.angle||0)+15);
-canvas.renderAll();
-}}
-
-/***********************
-PRO FEATURES
-***********************/
-function saveAsTemplate(){
-localStorage.setItem("hb_template", JSON.stringify(canvas.toJSON()));
-alert("Template saved");
 }
-
-function loadTemplate(){
-let data = localStorage.getItem("hb_template");
-if(data){
-canvas.loadFromJSON(data, ()=>canvas.renderAll());
-}}
-
-function snapToggle(){
-canvas.on("object:moving", function(e){
-let obj = e.target;
-obj.set({
-left: Math.round(obj.left/10)*10,
-top: Math.round(obj.top/10)*10
-});
-});
-}
-
-function centerObject(){
-let obj = canvas.getActiveObject();
-if(obj){
-obj.center();
-canvas.renderAll();
-}}
-
-function fullscreenCanvas(){
-document.documentElement.requestFullscreen();
-}
-
-let brushMode = false;
-
-function toggleBrush(){
-brushMode = !brushMode;
-
-canvas.isDrawingMode = brushMode;
-
-if(brushMode){
-canvas.freeDrawingBrush.color = "#00e5ff";
-canvas.freeDrawingBrush.width = 5;
-}
-}
-let eraserMode = false;
-
-function enableEraser(){
-eraserMode = !eraserMode;
-
-canvas.selection = false;
-canvas.isDrawingMode = true;
-
-canvas.freeDrawingBrush.color = "#ffffff"; // acts like mask
-canvas.freeDrawingBrush.width = 20;
-}
-function applyClipMask(){
+function cloneStamp(){
 
 const obj = canvas.getActiveObject();
 
 if(!obj) return;
 
-const circle = new fabric.Circle({
-radius: 80,
-left: obj.left,
-top: obj.top,
-originX: 'center',
-originY: 'center'
+obj.clone(clone=>{
+
+clone.set({
+left:obj.left + 30,
+top:obj.top + 30,
+opacity:0.8
 });
 
-obj.set({
-clipPath: circle
-});
+canvas.add(clone);
 
 canvas.renderAll();
+
+toast("Clone Stamp");
+
+});
+
 }
-function applyFilters(){
+
+function sepiaFilter(){
 
 const obj = canvas.getActiveObject();
-if(!obj || obj.type !== "image") return;
 
-obj.filters = [];
+if(!obj || obj.type !== 'image') return;
 
-// brightness
-obj.filters.push(new fabric.Image.filters.Brightness({
-brightness: parseFloat(document.getElementById("brightness").value)
-}));
-
-// contrast
-obj.filters.push(new fabric.Image.filters.Contrast({
-contrast: parseFloat(document.getElementById("contrast").value)
-}));
-
-// saturation
-obj.filters.push(new fabric.Image.filters.Saturation({
-saturation: parseFloat(document.getElementById("saturation").value)
-}));
+obj.filters.push(
+new fabric.Image.filters.Sepia()
+);
 
 obj.applyFilters();
+
 canvas.renderAll();
+
 }
-document.getElementById("brightness").oninput = applyFilters;
-document.getElementById("contrast").oninput = applyFilters;
-document.getElementById("saturation").oninput = applyFilters;
+function invertFilter(){
 
-async function pickColor(){
+const obj = canvas.getActiveObject();
 
-try{
+if(!obj || obj.type !== 'image') return;
 
-const eyeDropper = new EyeDropper();
-const result = await eyeDropper.open();
+obj.filters.push(
+new fabric.Image.filters.Invert()
+);
+
+obj.applyFilters();
+
+canvas.renderAll();
+
+}
+function pixelateFilter(){
+
+const obj = canvas.getActiveObject();
+
+if(!obj || obj.type !== 'image') return;
+
+obj.filters.push(
+new fabric.Image.filters.Pixelate({
+blocksize:8
+})
+);
+
+obj.applyFilters();
+
+canvas.renderAll();
+
+}
+
+function bringLayerForward(index){
+
+const obj = canvas.getObjects()[index];
+
+canvas.bringForward(obj);
+
+canvas.renderAll();
+
+updateLayers();
+
+}
+function sendLayerBackward(index){
+
+const obj = canvas.getObjects()[index];
+
+canvas.sendBackwards(obj);
+
+canvas.renderAll();
+
+updateLayers();
+
+}
+function toggleGrid(){
+
+gridVisible = !gridVisible;
+
+const gridSize = 50;
+
+canvas.getObjects('line')
+.forEach(obj=>{
+
+if(obj.gridLine){
+canvas.remove(obj);
+}
+
+});
+
+if(gridVisible){
+
+for(let i=0;i<canvas.width/gridSize;i++){
+
+const vertical = new fabric.Line(
+[i*gridSize,0,i*gridSize,canvas.height],
+{
+stroke:'#ddd',
+selectable:false,
+evented:false
+}
+);
+
+vertical.gridLine = true;
+
+canvas.add(vertical);
+
+}
+
+for(let i=0;i<canvas.height/gridSize;i++){
+
+const horizontal = new fabric.Line(
+[0,i*gridSize,canvas.width,i*gridSize],
+{
+stroke:'#ddd',
+selectable:false,
+evented:false
+}
+);
+
+horizontal.gridLine = true;
+
+canvas.add(horizontal);
+
+}
+
+}
+
+canvas.renderAll();
+
+toast(
+gridVisible
+? "Grid Enabled"
+: "Grid Disabled"
+);
+
+}
+function alignLeft(){
 
 const obj = canvas.getActiveObject();
 
 if(obj){
-obj.set("fill", result.sRGBHex);
+
+obj.left = 0;
+
 canvas.renderAll();
-}
 
-}catch(e){
-alert("Eyedropper not supported in this browser");
 }
 
 }
+function alignCenter(){
+
+const obj = canvas.getActiveObject();
+
+if(obj){
+
+obj.left =
+(canvas.width/2) - (obj.width/2);
+
+canvas.renderAll();
+
+}
+
+}
+function alignRight(){
+
+const obj = canvas.getActiveObject();
+
+if(obj){
+
+obj.left =
+canvas.width - obj.width;
+
+canvas.renderAll();
+
+}
+
+}
+document.getElementById("objWidth").addEventListener("input", function () {
+    const obj = canvas.getActiveObject();
+    if (!obj) return;
+
+    obj.scaleX = 1;
+    obj.set("width", parseInt(this.value));
+    obj.setCoords();
+    canvas.renderAll();
+});
+
+document.getElementById("objHeight").addEventListener("input", function () {
+    const obj = canvas.getActiveObject();
+    if (!obj) return;
+
+    obj.scaleY = 1;
+    obj.set("height", parseInt(this.value));
+    obj.setCoords();
+    canvas.renderAll();
+});
+function syncControls(){
+    const obj = canvas.getActiveObject();
+    if(!obj) return;
+
+    document.getElementById('opacity').value = obj.opacity || 1;
+    document.getElementById('rotation').value = obj.angle || 0;
+
+    // 🟢 LIVE SIZE DISPLAY
+    document.getElementById("objWidth").value = Math.round(obj.getScaledWidth());
+    document.getElementById("objHeight").value = Math.round(obj.getScaledHeight());
+}
+canvas.on("object:scaling", function (e) {
+    const obj = e.target;
+
+    document.getElementById("objWidth").value = Math.round(obj.getScaledWidth());
+    document.getElementById("objHeight").value = Math.round(obj.getScaledHeight());
+});
+function setPreset(type){
+
+if(type === "instagram"){
+setWorkspace(1080,1080);
+}
+
+if(type === "story"){
+setWorkspace(1080,1920);
+}
+
+if(type === "a4"){
+setWorkspace(1240,1754);
+}
+
+if(type === "poster"){
+setWorkspace(1600,2400);
+}
+
+toast("Preset applied: " + type);
+}
+let guides = [];
+
+function clearGuides(){
+guides.forEach(g => canvas.remove(g));
+guides = [];
+}
+canvas.on("object:moving", function(e){
+const obj = e.target;
+
+clearGuides();
+
+// CENTER VERTICAL
+if(Math.abs(obj.left - workspace.width/2) < 5){
+drawGuide(workspace.width/2, 0, workspace.width/2, workspace.height);
+}
+
+// CENTER HORIZONTAL
+if(Math.abs(obj.top - workspace.height/2) < 5){
+drawGuide(0, workspace.height/2, workspace.width, workspace.height/2);
+}
+});
+function drawGuide(x1, y1, x2, y2){
+
+const line = new fabric.Line([x1,y1,x2,y2],{
+stroke:"#00e5ff",
+strokeWidth:1,
+selectable:false,
+evented:false
+});
+
+canvas.add(line);
+guides.push(line);
+}
+document.getElementById("objWidth").addEventListener("input", function(){
+const obj = canvas.getActiveObject();
+if(!obj) return;
+
+let scale = this.value / obj.width;
+obj.scaleX = scale;
+canvas.renderAll();
+});
+
+document.getElementById("objHeight").addEventListener("input", function(){
+const obj = canvas.getActiveObject();
+if(!obj) return;
+
+let scale = this.value / obj.height;
+obj.scaleY = scale;
+canvas.renderAll();
+});
 </script>
 
 </body>
